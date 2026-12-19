@@ -1,0 +1,6 @@
+{"case": "ambiguous", "rejected": true}
+{"case": "cover-only", "rejected": true}
+{"case": "moving", "mode": "D1", "stream": 0, "bgr": "88c5d54ff0667a5845ecee7b492ada02771636618609b95bfaaf05ae3055403b", "originals": ["4f8fc11aa2385e6ba0ba269ef3e9827a2f2c7b794c08a1163303894a183cf891", "6659ce98ff64d80b01fa447606b1236eed57d99bc477d80943f3ac1a821e30d4"], "independent": true, "post_catalogue": true}
+{"case": "embedded", "mode": "F", "stream": 1, "bgr": "88c5d54ff0667a5845ecee7b492ada02771636618609b95bfaaf05ae3055403b", "originals": ["4f8fc11aa2385e6ba0ba269ef3e9827a2f2c7b794c08a1163303894a183cf891", "6659ce98ff64d80b01fa447606b1236eed57d99bc477d80943f3ac1a821e30d4"], "independent": true, "post_catalogue": true}
+{"case": "chosen", "mode": "B", "stream": 1, "bgr": "88c5d54ff0667a5845ecee7b492ada02771636618609b95bfaaf05ae3055403b", "originals": ["4f8fc11aa2385e6ba0ba269ef3e9827a2f2c7b794c08a1163303894a183cf891", "6659ce98ff64d80b01fa447606b1236eed57d99bc477d80943f3ac1a821e30d4"], "independent": true, "post_catalogue": true}
+{"case": "chosen", "mode": "F", "stream": 1, "bgr": "88c5d54ff0667a5845ecee7b492ada02771636618609b95bfaaf05ae3055403b", "originals": ["4f8fc11aa2385e6ba0ba269ef3e9827a2f2c7b794c08a1163303894a183cf891", "6659ce98ff64d80b01fa447606b1236eed57d99bc477d80943f3ac1a821e30d4"], "independent": true, "post_catalogue": true}

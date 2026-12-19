@@ -1,0 +1,5 @@
+{"sample": "LVB04", "sha256": "43996dba7e95d8b6f42f9f4e4400d4ff2595268ca7397bd3734bc3f0c8bd79d5", "frames": 451, "clock": "c168d862cdef454c67968c4861a78ad532db39a1fc00856d6257e2c86a3f7f4e", "time_base": "1/15360"}
+{"sample": "MLVU01", "sha256": "58bf08f140b0af5b8daa627d97dcf75eff63512be057d607623f657fa7deec61", "frames": 7204, "clock": "d95411ba2008265a835f93618fa40b37593f81b98c3c660d3a17d8c4dd318c58", "time_base": "1/15360"}
+{"sample": "MLVU02", "sha256": "74217ff60f2887e9f76e4d80f35876bc942dc40f196c88d5cf94000f0e3248c3", "frames": 6958, "clock": "e2d037cba742672b5f945769604242a1ac4c3bd80c50f4081dbe0ba0a06de43a", "time_base": "1/15360"}
+{"sample": "MLVU03", "sha256": "3f39554344cf3aefecbf3d845577a2b177c6d9a070bca0569e77b0d031f269fe", "frames": 6187, "clock": "3fb1b9d560bf86e7fbdbbd8c2a51f1334b3416684acabd496c74daa95f81d721", "time_base": "1/15360"}
+{"sample": "MLVU04", "sha256": "13e95726d1c51b2a0d4f07dd5826d9636ea88c30eb4c5d5cce347a5cbb975a32", "frames": 10957, "clock": "70e90e7f915d7507cdf74a317da7b9cf7835707163f8a1d9ced12610fc0d3116", "time_base": "1/15360"}

@@ -1,0 +1,1006 @@
+{
+  "LVB01": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 211200,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "264",
+      "start_pts": 0,
+      "time_base": "1/19184",
+      "width": 1280
+    }
+  ],
+  "LVB02": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 96400,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "241",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 1280
+    }
+  ],
+  "LVB03": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 128512,
+      "height": 1024,
+      "index": 0,
+      "nb_frames": "251",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 576
+    }
+  ],
+  "LVB04": [
+    {
+      "codec_name": "hevc",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 242688,
+      "height": 1280,
+      "index": 1,
+      "nb_frames": "451",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 720
+    }
+  ],
+  "LVB05": [
+    {
+      "codec_name": "hevc",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 180800,
+      "height": 1280,
+      "index": 0,
+      "nb_frames": "452",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 720
+    }
+  ],
+  "LVB06": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 599040,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "1170",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 1280
+    }
+  ],
+  "LVB07": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 281600,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "550",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 1280
+    }
+  ],
+  "LVB08": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 506880,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "990",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 1280
+    }
+  ],
+  "LVB09": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 576000,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "1440",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 1280
+    }
+  ],
+  "LVB10": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 647600,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "1619",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 1280
+    }
+  ],
+  "LVB11": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 42976683,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/90000",
+      "width": 1280
+    }
+  ],
+  "LVB12": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5362357,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/24000",
+      "width": 1280
+    }
+  ],
+  "LVB13": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 20337000,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/90000",
+      "width": 1280
+    }
+  ],
+  "LVB14": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 7802880,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "15240",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 1280
+    }
+  ],
+  "LVB15": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5495808,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/12288",
+      "width": 1280
+    }
+  ],
+  "LVB16": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 14800384,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/12288",
+      "width": 1280
+    }
+  ],
+  "LVB17": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 14963712,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "29226",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 1280
+    }
+  ],
+  "LVB18": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 21823802,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/24000",
+      "width": 1280
+    }
+  ],
+  "LVB19": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 13801472,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 1280
+    }
+  ],
+  "LVB20": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 19945984,
+      "height": 720,
+      "index": 0,
+      "start_pts": 0,
+      "time_base": "1/12288",
+      "width": 1280
+    }
+  ],
+  "MLVU01": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 3688448,
+      "height": 240,
+      "index": 0,
+      "nb_frames": "7204",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 320
+    },
+    {
+      "codec_name": "png",
+      "disposition": {
+        "attached_pic": 1,
+        "default": 0
+      },
+      "duration_ts": 21615931,
+      "height": 38,
+      "index": 2,
+      "start_pts": 0,
+      "time_base": "1/90000",
+      "width": 58
+    }
+  ],
+  "MLVU02": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 3562496,
+      "height": 240,
+      "index": 0,
+      "nb_frames": "6958",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 320
+    },
+    {
+      "codec_name": "png",
+      "disposition": {
+        "attached_pic": 1,
+        "default": 0
+      },
+      "duration_ts": 20874959,
+      "height": 38,
+      "index": 2,
+      "start_pts": 0,
+      "time_base": "1/90000",
+      "width": 58
+    }
+  ],
+  "MLVU03": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 3167744,
+      "height": 240,
+      "index": 0,
+      "nb_frames": "6187",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 320
+    },
+    {
+      "codec_name": "png",
+      "disposition": {
+        "attached_pic": 1,
+        "default": 0
+      },
+      "duration_ts": 18574086,
+      "height": 38,
+      "index": 2,
+      "start_pts": 0,
+      "time_base": "1/90000",
+      "width": 58
+    }
+  ],
+  "MLVU04": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5609984,
+      "height": 240,
+      "index": 0,
+      "nb_frames": "10957",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 320
+    },
+    {
+      "codec_name": "png",
+      "disposition": {
+        "attached_pic": 1,
+        "default": 0
+      },
+      "duration_ts": 32882941,
+      "height": 38,
+      "index": 2,
+      "start_pts": 0,
+      "time_base": "1/90000",
+      "width": 58
+    }
+  ],
+  "MLVU05": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5634800,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "14087",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 720
+    }
+  ],
+  "MLVU06": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 7437824,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "14527",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 720
+    }
+  ],
+  "MLVU07": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5756400,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "14391",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 720
+    }
+  ],
+  "MLVU08": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5516400,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "13791",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 720
+    }
+  ],
+  "MLVU09": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5939200,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "11600",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 720
+    }
+  ],
+  "MLVU10": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 7308800,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "14275",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 720
+    }
+  ],
+  "MLVU11": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 6000400,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "15001",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 720
+    }
+  ],
+  "MLVU12": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5948928,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "11619",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 720
+    }
+  ],
+  "MLVU13": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5874800,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "14687",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 720
+    }
+  ],
+  "MLVU14": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 7526912,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "14701",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 720
+    }
+  ],
+  "MLVU15": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 4986880,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "9740",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 720
+    }
+  ],
+  "MLVU16": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 3779584,
+      "height": 540,
+      "index": 0,
+      "nb_frames": "7382",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 720
+    }
+  ],
+  "MLVU17": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 3123200,
+      "height": 1026,
+      "index": 0,
+      "nb_frames": "6100",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 1908
+    }
+  ],
+  "MLVU18": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 5812000,
+      "height": 480,
+      "index": 0,
+      "nb_frames": "7265",
+      "start_pts": 0,
+      "time_base": "1/19184",
+      "width": 720
+    }
+  ],
+  "MLVU19": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 3904000,
+      "height": 672,
+      "index": 0,
+      "nb_frames": "7625",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 896
+    }
+  ],
+  "MLVU20": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 4147200,
+      "height": 680,
+      "index": 0,
+      "nb_frames": "8100",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 896
+    }
+  ],
+  "MME01": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 2728726,
+      "height": 360,
+      "index": 0,
+      "nb_frames": "2726",
+      "start_pts": 0,
+      "time_base": "1/30000",
+      "width": 640
+    }
+  ],
+  "MME02": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 2297295,
+      "height": 360,
+      "index": 0,
+      "nb_frames": "2295",
+      "start_pts": 0,
+      "time_base": "1/24000",
+      "width": 640
+    }
+  ],
+  "MME03": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 1689088,
+      "height": 360,
+      "index": 0,
+      "nb_frames": "3299",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 640
+    }
+  ],
+  "MME04": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 3201198,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "3198",
+      "start_pts": 0,
+      "time_base": "1/30000",
+      "width": 1280
+    }
+  ],
+  "MME05": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 591872,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "1156",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 1280
+    }
+  ],
+  "MME06": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 872400,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "2181",
+      "start_pts": 0,
+      "time_base": "1/11988",
+      "width": 1280
+    }
+  ],
+  "MME07": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 10402304,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "20317",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 1280
+    }
+  ],
+  "MME08": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 20321301,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "20301",
+      "start_pts": 0,
+      "time_base": "1/30000",
+      "width": 1280
+    }
+  ],
+  "MME09": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 25583558,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "25558",
+      "start_pts": 0,
+      "time_base": "1/30000",
+      "width": 1280
+    }
+  ],
+  "MME10": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 15827812,
+      "height": 360,
+      "index": 0,
+      "nb_frames": "15812",
+      "start_pts": 0,
+      "time_base": "1/30000",
+      "width": 640
+    }
+  ],
+  "MME11": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 8896512,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "17376",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 1280
+    }
+  ],
+  "MME12": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 6131125,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "6125",
+      "start_pts": 0,
+      "time_base": "1/24000",
+      "width": 1280
+    }
+  ],
+  "MME13": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 8120112,
+      "height": 360,
+      "index": 0,
+      "nb_frames": "8112",
+      "start_pts": 0,
+      "time_base": "1/24000",
+      "width": 640
+    }
+  ],
+  "MME14": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 39006720,
+      "height": 360,
+      "index": 0,
+      "nb_frames": "76185",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 640
+    }
+  ],
+  "MME15": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 43622579,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "43579",
+      "start_pts": 0,
+      "time_base": "1/24000",
+      "width": 1280
+    }
+  ],
+  "MME16": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 31856640,
+      "height": 654,
+      "index": 0,
+      "nb_frames": "62220",
+      "start_pts": 0,
+      "time_base": "1/12800",
+      "width": 1280
+    }
+  ],
+  "MME17": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 29360128,
+      "height": 360,
+      "index": 0,
+      "nb_frames": "57344",
+      "start_pts": 0,
+      "time_base": "1/15360",
+      "width": 640
+    }
+  ],
+  "MME18": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 26149888,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "51074",
+      "start_pts": 0,
+      "time_base": "1/12288",
+      "width": 1280
+    }
+  ],
+  "MME19": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 54246192,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "54192",
+      "start_pts": 0,
+      "time_base": "1/30000",
+      "width": 1280
+    }
+  ],
+  "MME20": [
+    {
+      "codec_name": "h264",
+      "disposition": {
+        "attached_pic": 0,
+        "default": 1
+      },
+      "duration_ts": 25454080,
+      "height": 720,
+      "index": 0,
+      "nb_frames": "49715",
+      "start_pts": 0,
+      "time_base": "1/12288",
+      "width": 1280
+    }
+  ]
+}

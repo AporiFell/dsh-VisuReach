@@ -1,0 +1,4 @@
+{"profile": "B", "failed_at": "observe", "closed": true, "proof_before_import": true}
+{"profile": "D1", "failed_at": "observe", "closed": true, "proof_before_import": true}
+{"profile": "F", "failed_at": "video_open", "closed": true, "proof_before_import": false}
+{"profile": "G", "failed_at": "video_open", "closed": true, "proof_before_import": false}

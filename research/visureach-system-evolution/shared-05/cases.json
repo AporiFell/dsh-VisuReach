@@ -1,0 +1,1742 @@
+{
+  "LVB01": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "2.254039",
+        "image_bytes": "1329356",
+        "ok": "True",
+        "rss_MiB": "290.58984375",
+        "wall_s": "1.797911",
+        "work_MiB": "1.2808990478515625"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "1.964442",
+        "image_bytes": "1329356",
+        "ok": "True",
+        "rss_MiB": "243.41015625",
+        "wall_s": "1.653013",
+        "work_MiB": "1.364832878112793"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "11.009174",
+      "height": "720",
+      "sample": "LVB01",
+      "source": "videos/videos/Uy_o-WCq2Cc.mp4",
+      "source_sha256": "5bce3b0532c0e8187d5772ac9901deddf74b37315fd8887ad6648fc1abbee5b4",
+      "width": "1280"
+    }
+  },
+  "LVB02": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "2.424936",
+        "image_bytes": "1437940",
+        "ok": "True",
+        "rss_MiB": "287.32421875",
+        "wall_s": "1.918207",
+        "work_MiB": "1.384444236755371"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "2.224077",
+        "image_bytes": "1437940",
+        "ok": "True",
+        "rss_MiB": "242.52734375",
+        "wall_s": "1.912398",
+        "work_MiB": "1.4621162414550781"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "8.041375",
+      "height": "720",
+      "sample": "LVB02",
+      "source": "videos/videos/pJuq8D1NGJQ.mp4",
+      "source_sha256": "b164841aec264040a059f8564f05c091421aac1fb055395a305315abd018f2f9",
+      "width": "1280"
+    }
+  },
+  "LVB03": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "2.97368",
+        "image_bytes": "3246756",
+        "ok": "True",
+        "rss_MiB": "284.234375",
+        "wall_s": "2.208264",
+        "work_MiB": "3.109745979309082"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "3.243893",
+        "image_bytes": "3246756",
+        "ok": "True",
+        "rss_MiB": "246.1640625",
+        "wall_s": "2.537268",
+        "work_MiB": "3.1893491744995117"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "8.381995",
+      "height": "1024",
+      "sample": "LVB03",
+      "source": "videos/videos/7318074908645264645.mp4",
+      "source_sha256": "e1774179c103ce57a4215feefd514e4bf0fe178fa14023a4dec605b97d3811c7",
+      "width": "576"
+    }
+  },
+  "LVB04": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "2.16896",
+        "image_bytes": "",
+        "ok": "False",
+        "rss_MiB": "255.7578125",
+        "wall_s": "2.179506",
+        "work_MiB": "0.004096031188964844"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "5.529764",
+        "image_bytes": "4086739",
+        "ok": "True",
+        "rss_MiB": "254.32421875",
+        "wall_s": "3.981365",
+        "work_MiB": "4.0409088134765625"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "15.8",
+      "height": "1280",
+      "sample": "LVB04",
+      "source": "videos/videos/7325156862486220038.mp4",
+      "source_sha256": "43996dba7e95d8b6f42f9f4e4400d4ff2595268ca7397bd3734bc3f0c8bd79d5",
+      "width": "720"
+    }
+  },
+  "LVB05": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "4.435408",
+        "image_bytes": "1940365",
+        "ok": "True",
+        "rss_MiB": "297.71484375",
+        "wall_s": "3.088858",
+        "work_MiB": "1.8638973236083984"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "4.958097",
+        "image_bytes": "1940365",
+        "ok": "True",
+        "rss_MiB": "249.55859375",
+        "wall_s": "3.522987",
+        "work_MiB": "1.995330810546875"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "15.081748",
+      "height": "1280",
+      "sample": "LVB05",
+      "source": "videos/videos/6976239624578419969.mp4",
+      "source_sha256": "beab1fbb7f3d5ab1868821ea45c3f9cfa40be5706e47b2d6ee7df5c34cfd77a3",
+      "width": "720"
+    }
+  },
+  "LVB06": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "7.467872",
+        "image_bytes": "2349698",
+        "ok": "True",
+        "rss_MiB": "296.171875",
+        "wall_s": "5.157186",
+        "work_MiB": "2.253870964050293"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "6.952458",
+        "image_bytes": "2349698",
+        "ok": "True",
+        "rss_MiB": "242.984375",
+        "wall_s": "4.895409",
+        "work_MiB": "2.565746307373047"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "39.0",
+      "height": "720",
+      "sample": "LVB06",
+      "source": "videos/videos/HWyDOQrYtCk.mp4",
+      "source_sha256": "10c18ee1b7730e122c7105129fc3948543bcbfdcb927235b00f1b501d631c7bb",
+      "width": "1280"
+    }
+  },
+  "LVB07": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "3.881331",
+        "image_bytes": "1493878",
+        "ok": "True",
+        "rss_MiB": "288.79296875",
+        "wall_s": "2.817889",
+        "work_MiB": "1.4377546310424805"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "3.859406",
+        "image_bytes": "1493878",
+        "ok": "True",
+        "rss_MiB": "244.76171875",
+        "wall_s": "2.879274",
+        "work_MiB": "1.588017463684082"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "22.0",
+      "height": "720",
+      "sample": "LVB07",
+      "source": "videos/videos/lNReCCShKJQ.mp4",
+      "source_sha256": "b6e94d44b314902d6362990591c0725545f0608417e792873b8732aeb2f55c44",
+      "width": "1280"
+    }
+  },
+  "LVB08": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "6.083519",
+        "image_bytes": "2267332",
+        "ok": "True",
+        "rss_MiB": "292.3984375",
+        "wall_s": "4.232964",
+        "work_MiB": "2.175318717956543"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "7.675208",
+        "image_bytes": "2267332",
+        "ok": "True",
+        "rss_MiB": "248.08984375",
+        "wall_s": "5.178709",
+        "work_MiB": "2.441279411315918"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "33.0",
+      "height": "720",
+      "sample": "LVB08",
+      "source": "videos/videos/m1mGerQhdHA.mp4",
+      "source_sha256": "3c873106d347958949c0bab9bd207ba5c0e8ad2de66a3ab68e40376b5954c692",
+      "width": "1280"
+    }
+  },
+  "LVB09": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "8.172504",
+        "image_bytes": "2548732",
+        "ok": "True",
+        "rss_MiB": "331.1171875",
+        "wall_s": "5.344432",
+        "work_MiB": "2.4437646865844727"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "10.292172",
+        "image_bytes": "2548732",
+        "ok": "True",
+        "rss_MiB": "243.265625",
+        "wall_s": "6.458193",
+        "work_MiB": "2.8287696838378906"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "48.048048",
+      "height": "720",
+      "sample": "LVB09",
+      "source": "videos/videos/MyDAFlHsYsQ.mp4",
+      "source_sha256": "9b1a0c195bb1d512306a2349a9ef4f24ab25a193dcb730f5a249a878105597d2",
+      "width": "1280"
+    }
+  },
+  "LVB10": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "10.021323",
+        "image_bytes": "1716728",
+        "ok": "True",
+        "rss_MiB": "299.64453125",
+        "wall_s": "6.593702",
+        "work_MiB": "1.6503362655639648"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "8.506512",
+        "image_bytes": "1716728",
+        "ok": "True",
+        "rss_MiB": "243.9453125",
+        "wall_s": "5.59007",
+        "work_MiB": "2.0815649032592773"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "54.020687",
+      "height": "720",
+      "sample": "LVB10",
+      "source": "videos/videos/s2N4cPqCdys.mp4",
+      "source_sha256": "f1a346e90eb2dfdb106af7754accc0738b6372860a251a987ee3216119d77065",
+      "width": "1280"
+    }
+  },
+  "LVB11": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "52.593043",
+        "image_bytes": "1403723",
+        "ok": "True",
+        "rss_MiB": "345.07421875",
+        "wall_s": "33.377226",
+        "work_MiB": "1.3521289825439453"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "50.319496",
+        "image_bytes": "1403723",
+        "ok": "True",
+        "rss_MiB": "248.63671875",
+        "wall_s": "32.187515",
+        "work_MiB": "4.393527984619141"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "477.5187",
+      "height": "720",
+      "sample": "LVB11",
+      "source": "videos/videos/athabNMGceo.mp4",
+      "source_sha256": "396e7c3966d38c3a1e90c5b25046637b8728a9c5c15c7dcf08041b576171151f",
+      "width": "1280"
+    }
+  },
+  "LVB12": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "23.547205",
+        "image_bytes": "1221547",
+        "ok": "True",
+        "rss_MiB": "314.515625",
+        "wall_s": "14.449783",
+        "work_MiB": "1.1784019470214844"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "22.843724",
+        "image_bytes": "1221547",
+        "ok": "True",
+        "rss_MiB": "250.453125",
+        "wall_s": "14.911121",
+        "work_MiB": "2.591729164123535"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "223.431542",
+      "height": "720",
+      "sample": "LVB12",
+      "source": "videos/videos/tGiRbGGwRj8.mp4",
+      "source_sha256": "cc42e903d572ee724b4de0b60bf0bafd7f827044cc99b073b7d88b4ea99874bb",
+      "width": "1280"
+    }
+  },
+  "LVB13": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "35.383246",
+        "image_bytes": "709990",
+        "ok": "True",
+        "rss_MiB": "329.5390625",
+        "wall_s": "22.333983",
+        "work_MiB": "0.690516471862793"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "32.260264",
+        "image_bytes": "709990",
+        "ok": "True",
+        "rss_MiB": "261.55078125",
+        "wall_s": "21.987278",
+        "work_MiB": "2.4698896408081055"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "225.966667",
+      "height": "720",
+      "sample": "LVB13",
+      "source": "videos/videos/yn7oTvw8QRY.mp4",
+      "source_sha256": "9e370f391fc043ecf14491d05e72382ffa62395cb3b69228e55443ac232d6223",
+      "width": "1280"
+    }
+  },
+  "LVB14": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "42.807002",
+        "image_bytes": "685825",
+        "ok": "True",
+        "rss_MiB": "355.15625",
+        "wall_s": "27.196583",
+        "work_MiB": "0.6671867370605469"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "48.923781",
+        "image_bytes": "685825",
+        "ok": "True",
+        "rss_MiB": "246.14453125",
+        "wall_s": "30.7711",
+        "work_MiB": "4.646135330200195"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "508.0",
+      "height": "720",
+      "sample": "LVB14",
+      "source": "videos/videos/KIf2fGmluhY.mp4",
+      "source_sha256": "18c8490151152daf83f4963e81350771c0ca1ff48555767f24fcc525552c410d",
+      "width": "1280"
+    }
+  },
+  "LVB15": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "46.180279",
+        "image_bytes": "1223960",
+        "ok": "True",
+        "rss_MiB": "339.84765625",
+        "wall_s": "28.605547",
+        "work_MiB": "1.1806917190551758"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "37.395238",
+        "image_bytes": "1223960",
+        "ok": "True",
+        "rss_MiB": "254.328125",
+        "wall_s": "24.090004",
+        "work_MiB": "3.9849510192871094"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "447.25",
+      "height": "720",
+      "sample": "LVB15",
+      "source": "videos/videos/kk-iRzLv81o.mp4",
+      "source_sha256": "5d83ed2f29483fb1adae7099f898e831d8ff00ab69502d9825c9db39dd66b6cf",
+      "width": "1280"
+    }
+  },
+  "LVB16": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "117.31199",
+        "image_bytes": "1493671",
+        "ok": "True",
+        "rss_MiB": "413.890625",
+        "wall_s": "77.647619",
+        "work_MiB": "1.4378948211669922"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "138.294305",
+        "image_bytes": "1493671",
+        "ok": "True",
+        "rss_MiB": "281.0234375",
+        "wall_s": "82.784405",
+        "work_MiB": "9.068978309631348"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "1204.458333",
+      "height": "720",
+      "sample": "LVB16",
+      "source": "videos/videos/I-yg_3yx6iA.mp4",
+      "source_sha256": "eece0729f1134ed5f0af5019f4c966d000f1807691b6ba4003e5e5900d8578b3",
+      "width": "1280"
+    }
+  },
+  "LVB17": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "118.31237",
+        "image_bytes": "681765",
+        "ok": "True",
+        "rss_MiB": "417.24609375",
+        "wall_s": "70.786267",
+        "work_MiB": "0.6636581420898438"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "119.234925",
+        "image_bytes": "681765",
+        "ok": "True",
+        "rss_MiB": "278.21484375",
+        "wall_s": "75.380233",
+        "work_MiB": "8.346396446228027"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "974.216417",
+      "height": "720",
+      "sample": "LVB17",
+      "source": "videos/videos/HeRS3nwySI8.mp4",
+      "source_sha256": "ca61f6dc42f825ddc7a51e9b153ef46eb30dd9b87d642aaed480ce252e803e51",
+      "width": "1280"
+    }
+  },
+  "LVB18": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "104.668484",
+        "image_bytes": "1020026",
+        "ok": "True",
+        "rss_MiB": "382.0390625",
+        "wall_s": "64.124706",
+        "work_MiB": "0.986210823059082"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "104.752168",
+        "image_bytes": "1020026",
+        "ok": "True",
+        "rss_MiB": "278.5546875",
+        "wall_s": "63.105344",
+        "work_MiB": "6.786367416381836"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "909.325083",
+      "height": "720",
+      "sample": "LVB18",
+      "source": "videos/videos/Jfp1Ks7Hh1E.mp4",
+      "source_sha256": "ae9f25e261826b42dd5f17b1c3c264c8c7a9f331594d77d7a1f43d12a7213839",
+      "width": "1280"
+    }
+  },
+  "LVB19": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "109.507069",
+        "image_bytes": "1212368",
+        "ok": "True",
+        "rss_MiB": "408.1953125",
+        "wall_s": "68.174574",
+        "work_MiB": "1.1696195602416992"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "116.752504",
+        "image_bytes": "1212368",
+        "ok": "True",
+        "rss_MiB": "256.05859375",
+        "wall_s": "71.53214",
+        "work_MiB": "8.020536422729492"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "1078.24",
+      "height": "720",
+      "sample": "LVB19",
+      "source": "videos/videos/_g3Y_mk64Wc.mp4",
+      "source_sha256": "f9c6472258f44ea978d149addda47fb2191e2a3b7f8558b6e9177ffde6e456d1",
+      "width": "1280"
+    }
+  },
+  "LVB20": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "124.719107",
+        "image_bytes": "1172542",
+        "ok": "True",
+        "rss_MiB": "468.1015625",
+        "wall_s": "76.205637",
+        "work_MiB": "1.1316938400268555"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "123.304801",
+        "image_bytes": "1172542",
+        "ok": "True",
+        "rss_MiB": "269.625",
+        "wall_s": "74.45073",
+        "work_MiB": "11.459993362426758"
+      }
+    },
+    "fields": {
+      "dataset": "LongVideoBench",
+      "duration_s": "1623.208333",
+      "height": "720",
+      "sample": "LVB20",
+      "source": "videos/videos/rwL_XPw46zQ.mp4",
+      "source_sha256": "a7219e7b836eed6f02a08542bcc01c694bd1a3e814288fcf9ad8d878be0ec0db",
+      "width": "1280"
+    }
+  },
+  "MLVU01": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "2.73214",
+        "image_bytes": "",
+        "ok": "False",
+        "rss_MiB": "261.00390625",
+        "wall_s": "2.614427",
+        "work_MiB": "0.004096031188964844"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "6.471281",
+        "image_bytes": "627722",
+        "ok": "True",
+        "rss_MiB": "251.38671875",
+        "wall_s": "4.574119",
+        "work_MiB": "2.4866323471069336"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "240.177007",
+      "height": "240",
+      "sample": "MLVU01",
+      "source": "MLVU/video/anomaly_reco/surveil_122.mp4",
+      "source_sha256": "58bf08f140b0af5b8daa627d97dcf75eff63512be057d607623f657fa7deec61",
+      "width": "320"
+    }
+  },
+  "MLVU02": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "3.287535",
+        "image_bytes": "",
+        "ok": "False",
+        "rss_MiB": "263.44921875",
+        "wall_s": "3.168407",
+        "work_MiB": "0.004096031188964844"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "7.590517",
+        "image_bytes": "385754",
+        "ok": "True",
+        "rss_MiB": "253.4609375",
+        "wall_s": "5.384798",
+        "work_MiB": "2.1919069290161133"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "231.943991",
+      "height": "240",
+      "sample": "MLVU02",
+      "source": "MLVU/video/anomaly_reco/surveil_134.mp4",
+      "source_sha256": "74217ff60f2887e9f76e4d80f35876bc942dc40f196c88d5cf94000f0e3248c3",
+      "width": "320"
+    }
+  },
+  "MLVU03": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "2.876682",
+        "image_bytes": "",
+        "ok": "False",
+        "rss_MiB": "242.51171875",
+        "wall_s": "2.773935",
+        "work_MiB": "0.004096031188964844"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "6.579938",
+        "image_bytes": "359005",
+        "ok": "True",
+        "rss_MiB": "261.5390625",
+        "wall_s": "4.740125",
+        "work_MiB": "1.965972900390625"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "206.37873",
+      "height": "240",
+      "sample": "MLVU03",
+      "source": "MLVU/video/anomaly_reco/surveil_44.mp4",
+      "source_sha256": "3f39554344cf3aefecbf3d845577a2b177c6d9a070bca0569e77b0d031f269fe",
+      "width": "320"
+    }
+  },
+  "MLVU04": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "3.371378",
+        "image_bytes": "",
+        "ok": "False",
+        "rss_MiB": "242.16796875",
+        "wall_s": "3.205374",
+        "work_MiB": "0.00409698486328125"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "9.097138",
+        "image_bytes": "476850",
+        "ok": "True",
+        "rss_MiB": "261.79296875",
+        "wall_s": "6.197062",
+        "work_MiB": "3.3211898803710938"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "365.366009",
+      "height": "240",
+      "sample": "MLVU04",
+      "source": "MLVU/video/anomaly_reco/surveil_187.mp4",
+      "source_sha256": "13e95726d1c51b2a0d4f07dd5826d9636ea88c30eb4c5d5cce347a5cbb975a32",
+      "width": "320"
+    }
+  },
+  "MLVU05": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "33.928725",
+        "image_bytes": "1157908",
+        "ok": "True",
+        "rss_MiB": "329.07421875",
+        "wall_s": "22.113749",
+        "work_MiB": "1.1173973083496094"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "33.078194",
+        "image_bytes": "1157908",
+        "ok": "True",
+        "rss_MiB": "265.078125",
+        "wall_s": "21.189886",
+        "work_MiB": "4.834283828735352"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "470.036703",
+      "height": "540",
+      "sample": "MLVU05",
+      "source": "MLVU/video/count/count_110.mp4",
+      "source_sha256": "7ee13acc63dab82c909d95be1ac075039aea3eba21cfbd493a28b9d94fa9e89a",
+      "width": "720"
+    }
+  },
+  "MLVU06": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "36.9649",
+        "image_bytes": "1171027",
+        "ok": "True",
+        "rss_MiB": "330.1171875",
+        "wall_s": "22.949671",
+        "work_MiB": "1.1299057006835938"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "42.463063",
+        "image_bytes": "1171027",
+        "ok": "True",
+        "rss_MiB": "266.01171875",
+        "wall_s": "25.806685",
+        "work_MiB": "4.921489715576172"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "484.233333",
+      "height": "540",
+      "sample": "MLVU06",
+      "source": "MLVU/video/count/count_64.mp4",
+      "source_sha256": "655e2a6df7422272625811fe3de939e840b6f57c2e00b9041a453e3e28cc32fb",
+      "width": "720"
+    }
+  },
+  "MLVU07": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "32.981032",
+        "image_bytes": "1084728",
+        "ok": "True",
+        "rss_MiB": "330.42578125",
+        "wall_s": "21.545956",
+        "work_MiB": "1.047597885131836"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "34.160343",
+        "image_bytes": "1084728",
+        "ok": "True",
+        "rss_MiB": "263.30078125",
+        "wall_s": "21.62284",
+        "work_MiB": "4.845304489135742"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "480.18018",
+      "height": "540",
+      "sample": "MLVU07",
+      "source": "MLVU/video/count/count_156.mp4",
+      "source_sha256": "24360e7aad9e91fc093faf984c6292d1da97218bbe6bbb4c26a693638708545e",
+      "width": "720"
+    }
+  },
+  "MLVU08": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "40.136537",
+        "image_bytes": "939430",
+        "ok": "True",
+        "rss_MiB": "328.25390625",
+        "wall_s": "23.947774",
+        "work_MiB": "0.9090461730957031"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "35.882448",
+        "image_bytes": "939430",
+        "ok": "True",
+        "rss_MiB": "260.34375",
+        "wall_s": "21.994254",
+        "work_MiB": "4.547243118286133"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "460.16016",
+      "height": "540",
+      "sample": "MLVU08",
+      "source": "MLVU/video/count/count_120.mp4",
+      "source_sha256": "aa53a2361ef42a137ce639149596a1e2bda9721fb6fd6fbe5212613343632c53",
+      "width": "720"
+    }
+  },
+  "MLVU09": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "34.759517",
+        "image_bytes": "1552220",
+        "ok": "True",
+        "rss_MiB": "321.05859375",
+        "wall_s": "21.784967",
+        "work_MiB": "1.4934234619140625"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "32.061061",
+        "image_bytes": "1552220",
+        "ok": "True",
+        "rss_MiB": "262.078125",
+        "wall_s": "20.238428",
+        "work_MiB": "4.416262626647949"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "464.0",
+      "height": "540",
+      "sample": "MLVU09",
+      "source": "MLVU/video/needle/needle_19.mp4",
+      "source_sha256": "fb3cee80e4f8c1f1139534e9690a40d30139fa5d2821774b070a1210c1875983",
+      "width": "720"
+    }
+  },
+  "MLVU10": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "30.928442",
+        "image_bytes": "861282",
+        "ok": "True",
+        "rss_MiB": "331.140625",
+        "wall_s": "20.127949",
+        "work_MiB": "0.8344955444335938"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "31.653962",
+        "image_bytes": "861282",
+        "ok": "True",
+        "rss_MiB": "256.078125",
+        "wall_s": "20.598524",
+        "work_MiB": "4.559891700744629"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "475.833333",
+      "height": "540",
+      "sample": "MLVU10",
+      "source": "MLVU/video/needle/needle_85.mp4",
+      "source_sha256": "86dbb3e576c0e294f3e98a3d04252f7a4dd3df590552422bd6d309659d8757b7",
+      "width": "720"
+    }
+  },
+  "MLVU11": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "36.816104",
+        "image_bytes": "1422494",
+        "ok": "True",
+        "rss_MiB": "332.92578125",
+        "wall_s": "24.530738",
+        "work_MiB": "1.369771957397461"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "33.333684",
+        "image_bytes": "1422494",
+        "ok": "True",
+        "rss_MiB": "262.96484375",
+        "wall_s": "21.357252",
+        "work_MiB": "5.329647064208984"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "500.533867",
+      "height": "540",
+      "sample": "MLVU11",
+      "source": "MLVU/video/needle/needle_45.mp4",
+      "source_sha256": "6acf2afe3ace3fa1d320c2ee55a8c3f728bd667136f393f1f701326ab2e0e22f",
+      "width": "720"
+    }
+  },
+  "MLVU12": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "27.634416",
+        "image_bytes": "1645928",
+        "ok": "True",
+        "rss_MiB": "320.1171875",
+        "wall_s": "18.114517",
+        "work_MiB": "1.5827579498291016"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "27.7746",
+        "image_bytes": "1645928",
+        "ok": "True",
+        "rss_MiB": "254.0859375",
+        "wall_s": "17.481855",
+        "work_MiB": "4.51051139831543"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "464.76",
+      "height": "540",
+      "sample": "MLVU12",
+      "source": "MLVU/video/needle/needle_70.mp4",
+      "source_sha256": "f7dab5d70bd54a4c234ae0a24fe305df683762df8a88a605c7b3b2f29bc644a6",
+      "width": "720"
+    }
+  },
+  "MLVU13": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "34.151687",
+        "image_bytes": "1261200",
+        "ok": "True",
+        "rss_MiB": "333.2109375",
+        "wall_s": "21.630223",
+        "work_MiB": "1.2159042358398438"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "33.616656",
+        "image_bytes": "1261200",
+        "ok": "True",
+        "rss_MiB": "260.74609375",
+        "wall_s": "21.128249",
+        "work_MiB": "5.092321395874023"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "490.056723",
+      "height": "540",
+      "sample": "MLVU13",
+      "source": "MLVU/video/order/order_216.mp4",
+      "source_sha256": "f2c4514b7dc589543318e5e4324266cdd499f8c266bf0281cc1a070726640363",
+      "width": "720"
+    }
+  },
+  "MLVU14": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "33.43649",
+        "image_bytes": "636934",
+        "ok": "True",
+        "rss_MiB": "331.12109375",
+        "wall_s": "21.773468",
+        "work_MiB": "0.6205654144287109"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "35.028934",
+        "image_bytes": "636934",
+        "ok": "True",
+        "rss_MiB": "261.41015625",
+        "wall_s": "21.53789",
+        "work_MiB": "4.457881927490234"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "490.033333",
+      "height": "540",
+      "sample": "MLVU14",
+      "source": "MLVU/video/order/order_347.mp4",
+      "source_sha256": "368ecf5b216c8816f7e5a3c5d8e7eb768739a589863706e28fdcaebb7c0a81d9",
+      "width": "720"
+    }
+  },
+  "MLVU15": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "25.059878",
+        "image_bytes": "734854",
+        "ok": "True",
+        "rss_MiB": "313.6328125",
+        "wall_s": "15.820229",
+        "work_MiB": "0.7139415740966797"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "24.359269",
+        "image_bytes": "734854",
+        "ok": "True",
+        "rss_MiB": "249.90234375",
+        "wall_s": "16.064314",
+        "work_MiB": "3.248086929321289"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "324.666667",
+      "height": "540",
+      "sample": "MLVU15",
+      "source": "MLVU/video/order/order_244.mp4",
+      "source_sha256": "0ea0305e89e724b1b4dade150eeec3290e68927640e121999c4992ebd65e75f4",
+      "width": "720"
+    }
+  },
+  "MLVU16": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "22.678027",
+        "image_bytes": "1356556",
+        "ok": "True",
+        "rss_MiB": "302.18359375",
+        "wall_s": "14.341639",
+        "work_MiB": "1.306854248046875"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "19.358262",
+        "image_bytes": "1356556",
+        "ok": "True",
+        "rss_MiB": "243.71484375",
+        "wall_s": "12.962976",
+        "work_MiB": "3.227985382080078"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "246.066667",
+      "height": "540",
+      "sample": "MLVU16",
+      "source": "MLVU/video/order/order_215.mp4",
+      "source_sha256": "3edfaa532155374c1fc20c9587b47014c67ef8f46ec40d114ff13e191a6be042",
+      "width": "720"
+    }
+  },
+  "MLVU17": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "58.344076",
+        "image_bytes": "4003412",
+        "ok": "True",
+        "rss_MiB": "367.73828125",
+        "wall_s": "35.197197",
+        "work_MiB": "3.8310585021972656"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "57.430882",
+        "image_bytes": "4003412",
+        "ok": "True",
+        "rss_MiB": "281.6484375",
+        "wall_s": "35.187759",
+        "work_MiB": "5.367103576660156"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "244.0",
+      "height": "1026",
+      "sample": "MLVU17",
+      "source": "MLVU/video/plotQA/movie101_91.mp4",
+      "source_sha256": "f86f33cdc136514e3886da7a6c866931c822c65dc4528c48ae9d7560191d4365",
+      "width": "1908"
+    }
+  },
+  "MLVU18": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "21.416396",
+        "image_bytes": "1199290",
+        "ok": "True",
+        "rss_MiB": "300.8125",
+        "wall_s": "14.376216",
+        "work_MiB": "1.1568851470947266"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "22.624048",
+        "image_bytes": "1199290",
+        "ok": "True",
+        "rss_MiB": "265.921875",
+        "wall_s": "14.95256",
+        "work_MiB": "3.0730934143066406"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "303.0",
+      "height": "480",
+      "sample": "MLVU18",
+      "source": "MLVU/video/plotQA/tomjerry_3.mp4",
+      "source_sha256": "e8098c185a46fd7e856f47b9603622bb9b39db080931b5381c1d86a9a7940301",
+      "width": "720"
+    }
+  },
+  "MLVU19": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "33.251067",
+        "image_bytes": "2146091",
+        "ok": "True",
+        "rss_MiB": "311.5234375",
+        "wall_s": "20.863453",
+        "work_MiB": "2.0597829818725586"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "29.633032",
+        "image_bytes": "2146091",
+        "ok": "True",
+        "rss_MiB": "262.54296875",
+        "wall_s": "18.425586",
+        "work_MiB": "3.979071617126465"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "305.0",
+      "height": "672",
+      "sample": "MLVU19",
+      "source": "MLVU/video/plotQA/haimian_1.mp4",
+      "source_sha256": "4bd5fd73c2a23a43d468f3e52a914f525832e55f0380385e53db77f6de334569",
+      "width": "896"
+    }
+  },
+  "MLVU20": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "29.722678",
+        "image_bytes": "2009821",
+        "ok": "True",
+        "rss_MiB": "315.3828125",
+        "wall_s": "20.052487",
+        "work_MiB": "1.9297571182250977"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "29.67225",
+        "image_bytes": "2009821",
+        "ok": "True",
+        "rss_MiB": "264.609375",
+        "wall_s": "18.475568",
+        "work_MiB": "3.968419075012207"
+      }
+    },
+    "fields": {
+      "dataset": "MLVU",
+      "duration_s": "324.0",
+      "height": "680",
+      "sample": "MLVU20",
+      "source": "MLVU/video/plotQA/haimian_6.mp4",
+      "source_sha256": "29876d953f7327fd9b0a774ddd1ad3e737b1f474b3b765873489bda63687bdc1",
+      "width": "896"
+    }
+  },
+  "MME01": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "4.55842",
+        "image_bytes": "779099",
+        "ok": "True",
+        "rss_MiB": "270.9609375",
+        "wall_s": "3.382473",
+        "work_MiB": "0.7564382553100586"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "4.046502",
+        "image_bytes": "779099",
+        "ok": "True",
+        "rss_MiB": "242.34375",
+        "wall_s": "3.127553",
+        "work_MiB": "1.4758672714233398"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "91.022222",
+      "height": "360",
+      "sample": "MME01",
+      "source": "UZvydHZKyww.mp4",
+      "source_sha256": "615749322254b066f3f9009bef2790313fb7f579e4eb643edef09671c9fa35dd",
+      "width": "640"
+    }
+  },
+  "MME02": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "6.092047",
+        "image_bytes": "434075",
+        "ok": "True",
+        "rss_MiB": "280.109375",
+        "wall_s": "4.334598",
+        "work_MiB": "0.42736339569091797"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "6.888907",
+        "image_bytes": "434075",
+        "ok": "True",
+        "rss_MiB": "238.3203125",
+        "wall_s": "4.91338",
+        "work_MiB": "1.0366449356079102"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "95.805533",
+      "height": "360",
+      "sample": "MME02",
+      "source": "8np5YKYx3sU.mp4",
+      "source_sha256": "c9309ef5fae34ed7498def167e4de088d59b881f6962f5f96abec6ee89c78e0a",
+      "width": "640"
+    }
+  },
+  "MME03": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "6.700628",
+        "image_bytes": "712569",
+        "ok": "True",
+        "rss_MiB": "277.2578125",
+        "wall_s": "4.812267",
+        "work_MiB": "0.6930036544799805"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "7.008642",
+        "image_bytes": "712569",
+        "ok": "True",
+        "rss_MiB": "239.4140625",
+        "wall_s": "5.231234",
+        "work_MiB": "1.5526676177978516"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "110.039365",
+      "height": "360",
+      "sample": "MME03",
+      "source": "VgtNv__qR0k.mp4",
+      "source_sha256": "5fb0b3169fa5ebd0d528e603873bdad045b575d386d0830cda6ca34f8a23ed20",
+      "width": "640"
+    }
+  },
+  "MME04": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "19.158933",
+        "image_bytes": "1172905",
+        "ok": "True",
+        "rss_MiB": "309.1796875",
+        "wall_s": "12.234414",
+        "work_MiB": "1.132004737854004"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "16.969601",
+        "image_bytes": "1172905",
+        "ok": "True",
+        "rss_MiB": "265.4609375",
+        "wall_s": "11.382823",
+        "work_MiB": "1.9747257232666016"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "106.718912",
+      "height": "720",
+      "sample": "MME04",
+      "source": "s-lM2uwiwyQ.mp4",
+      "source_sha256": "32457084d79b017a38bfa412fd428100561b7231c02b171ada42279c6e17c6ba",
+      "width": "1280"
+    }
+  },
+  "MME05": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "7.694391",
+        "image_bytes": "2880175",
+        "ok": "True",
+        "rss_MiB": "309.0390625",
+        "wall_s": "5.184586",
+        "work_MiB": "2.760159492492676"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "8.707992",
+        "image_bytes": "2880175",
+        "ok": "True",
+        "rss_MiB": "247.8125",
+        "wall_s": "5.997108",
+        "work_MiB": "3.068497657775879"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "38.545125",
+      "height": "720",
+      "sample": "MME05",
+      "source": "4ZK-m01XSQ8.mp4",
+      "source_sha256": "70eceac669f198c10a4b7da216ed2fdb58c0bfe5a39a2a7bd56207e91b5d3fc6",
+      "width": "1280"
+    }
+  },
+  "MME06": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "11.583028",
+        "image_bytes": "1677217",
+        "ok": "True",
+        "rss_MiB": "310.03515625",
+        "wall_s": "7.573759",
+        "work_MiB": "1.6129159927368164"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "10.365707",
+        "image_bytes": "1677217",
+        "ok": "True",
+        "rss_MiB": "247.7109375",
+        "wall_s": "6.847604",
+        "work_MiB": "2.189274787902832"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "72.794558",
+      "height": "720",
+      "sample": "MME06",
+      "source": "4H8hcvNeWtg.mp4",
+      "source_sha256": "ef0571ea761d6cc266b0c74bf5040b987abdc53e7046b42ee70fa9cad1dd0049",
+      "width": "1280"
+    }
+  },
+  "MME07": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "75.715096",
+        "image_bytes": "826189",
+        "ok": "True",
+        "rss_MiB": "390.625",
+        "wall_s": "48.316943",
+        "work_MiB": "0.8013486862182617"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "69.949014",
+        "image_bytes": "826189",
+        "ok": "True",
+        "rss_MiB": "265.8671875",
+        "wall_s": "44.27089",
+        "work_MiB": "6.116979598999023"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "677.233333",
+      "height": "720",
+      "sample": "MME07",
+      "source": "jIzGzPzdLwM.mp4",
+      "source_sha256": "17eb780d7f86a23aeab51c95249048d84fe75bbd7ef89af2d744db994b9a4625",
+      "width": "1280"
+    }
+  },
+  "MME08": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "96.681761",
+        "image_bytes": "1732516",
+        "ok": "True",
+        "rss_MiB": "380.796875",
+        "wall_s": "56.047373",
+        "work_MiB": "1.6657028198242188"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "87.322442",
+        "image_bytes": "1732516",
+        "ok": "True",
+        "rss_MiB": "256.59375",
+        "wall_s": "55.639611",
+        "work_MiB": "7.045990943908691"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "677.395737",
+      "height": "720",
+      "sample": "MME08",
+      "source": "WNYi8LUGIZc.mp4",
+      "source_sha256": "8fedabc1c66500f0af48604382bd18d49c3c505e6f648f96bb8409240c99e3da",
+      "width": "1280"
+    }
+  },
+  "MME09": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "125.754192",
+        "image_bytes": "1138602",
+        "ok": "True",
+        "rss_MiB": "399.92578125",
+        "wall_s": "76.018773",
+        "work_MiB": "1.0993194580078125"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "101.923224",
+        "image_bytes": "1138602",
+        "ok": "True",
+        "rss_MiB": "254.35546875",
+        "wall_s": "66.95072",
+        "work_MiB": "7.886563301086426"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "852.799274",
+      "height": "720",
+      "sample": "MME09",
+      "source": "ntdzrNKRH4g.mp4",
+      "source_sha256": "c24eb39f38f4cdb5ad6a831549d7285de2f042f30d958aa5fbbdcafbb3c4b638",
+      "width": "1280"
+    }
+  },
+  "MME10": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "25.130986",
+        "image_bytes": "394048",
+        "ok": "True",
+        "rss_MiB": "326.17578125",
+        "wall_s": "16.424365",
+        "work_MiB": "0.38924598693847656"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "27.157942",
+        "image_bytes": "394048",
+        "ok": "True",
+        "rss_MiB": "256.58984375",
+        "wall_s": "17.243918",
+        "work_MiB": "4.5683088302612305"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "527.650249",
+      "height": "360",
+      "sample": "MME10",
+      "source": "uMIohuKRq58.mp4",
+      "source_sha256": "fb4fe273577b8e40ac3f3e124ca1308d31ea4d32501a04d68bbe2f22fa56b011",
+      "width": "640"
+    }
+  },
+  "MME11": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "64.556632",
+        "image_bytes": "2624852",
+        "ok": "True",
+        "rss_MiB": "364.80078125",
+        "wall_s": "39.427015",
+        "work_MiB": "2.51666259765625"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "57.727473",
+        "image_bytes": "2624852",
+        "ok": "True",
+        "rss_MiB": "264.6875",
+        "wall_s": "37.509166",
+        "work_MiB": "6.907620429992676"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "695.042902",
+      "height": "720",
+      "sample": "MME11",
+      "source": "FkZn5u3MIiY.mp4",
+      "source_sha256": "bee3223eefe3aa8131d6356dec6d6c74f02231cbc04b0e4ed25a05e7ca621f55",
+      "width": "1280"
+    }
+  },
+  "MME12": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "22.702794",
+        "image_bytes": "1516761",
+        "ok": "True",
+        "rss_MiB": "320.671875",
+        "wall_s": "15.075269",
+        "work_MiB": "1.4599409103393555"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "21.927207",
+        "image_bytes": "1516761",
+        "ok": "True",
+        "rss_MiB": "255.08203125",
+        "wall_s": "14.734885",
+        "work_MiB": "3.074983596801758"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "255.465941",
+      "height": "720",
+      "sample": "MME12",
+      "source": "iC54QQSe4_I.mp4",
+      "source_sha256": "9b6b889cc5b448423d1238dcecf99fe6538b438dc1b2fe01aaef373a77d21c0f",
+      "width": "1280"
+    }
+  },
+  "MME13": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "10.220942",
+        "image_bytes": "384465",
+        "ok": "True",
+        "rss_MiB": "297.73046875",
+        "wall_s": "7.358818",
+        "work_MiB": "0.38009166717529297"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "10.229252",
+        "image_bytes": "384465",
+        "ok": "True",
+        "rss_MiB": "248.33984375",
+        "wall_s": "6.967572",
+        "work_MiB": "2.5172061920166016"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "338.361179",
+      "height": "360",
+      "sample": "MME13",
+      "source": "GWNzRtKzIRA.mp4",
+      "source_sha256": "3babf618841cea0800bd4c6bf94d86ce455cc7e53cd351f64e0a80d6598f3895",
+      "width": "640"
+    }
+  },
+  "MME14": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "82.980287",
+        "image_bytes": "220203",
+        "ok": "True",
+        "rss_MiB": "574.9296875",
+        "wall_s": "55.347069",
+        "work_MiB": "0.22342586517333984"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "81.592725",
+        "image_bytes": "220203",
+        "ok": "True",
+        "rss_MiB": "265.51171875",
+        "wall_s": "50.783419",
+        "work_MiB": "19.8217716217041"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "3047.410068",
+      "height": "360",
+      "sample": "MME14",
+      "source": "EVBCLAaflaw.mp4",
+      "source_sha256": "0d316d8cde6beeabb7a118036221f3a98855765a46e2660c1127218048c51073",
+      "width": "640"
+    }
+  },
+  "MME15": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "148.648767",
+        "image_bytes": "1447919",
+        "ok": "True",
+        "rss_MiB": "509.53125",
+        "wall_s": "94.263683",
+        "work_MiB": "1.3943185806274414"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "140.26103",
+        "image_bytes": "1447919",
+        "ok": "True",
+        "rss_MiB": "279.05078125",
+        "wall_s": "88.188323",
+        "work_MiB": "13.07618522644043"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "1817.61161",
+      "height": "720",
+      "sample": "MME15",
+      "source": "mzvHYBgD-tI.mp4",
+      "source_sha256": "6d5a600309d31bcb07c724b16b41d3d0d15b3972edf3de24dc217eaf990cf1b2",
+      "width": "1280"
+    }
+  },
+  "MME16": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "163.444143",
+        "image_bytes": "2244639",
+        "ok": "True",
+        "rss_MiB": "562.57421875",
+        "wall_s": "104.052679",
+        "work_MiB": "2.15402889251709"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "166.343719",
+        "image_bytes": "2244639",
+        "ok": "True",
+        "rss_MiB": "285.796875",
+        "wall_s": "101.998146",
+        "work_MiB": "18.13626003265381"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "2488.807619",
+      "height": "654",
+      "sample": "MME16",
+      "source": "MYxL_JLseC8.mp4",
+      "source_sha256": "3634d5d7019fc7fd8cfea91fcd1a424fef3d2fe0e483168343b008526105670e",
+      "width": "1280"
+    }
+  },
+  "MME17": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "75.451406",
+        "image_bytes": "409415",
+        "ok": "True",
+        "rss_MiB": "499.70703125",
+        "wall_s": "47.947099",
+        "work_MiB": "0.4039030075073242"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "64.539366",
+        "image_bytes": "409415",
+        "ok": "True",
+        "rss_MiB": "251.57421875",
+        "wall_s": "41.2202",
+        "work_MiB": "15.609535217285156"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "1911.466667",
+      "height": "360",
+      "sample": "MME17",
+      "source": "dXBREPP1hfo.mp4",
+      "source_sha256": "3f2fbe0d013c864df1a38401b6019fb69bac0ee22c9ba9967cc940d16615fad6",
+      "width": "640"
+    }
+  },
+  "MME18": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "212.881518",
+        "image_bytes": "1374795",
+        "ok": "True",
+        "rss_MiB": "517.67578125",
+        "wall_s": "127.721661",
+        "work_MiB": "1.3245649337768555"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "205.381784",
+        "image_bytes": "1374795",
+        "ok": "True",
+        "rss_MiB": "276.875",
+        "wall_s": "121.459449",
+        "work_MiB": "14.90482234954834"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "2128.085624",
+      "height": "720",
+      "sample": "MME18",
+      "source": "54H8ppxnp8I.mp4",
+      "source_sha256": "1bb624abef837fdd370b22c015fdebcf11d129cfb76b4a1240ee7208ef23efcd",
+      "width": "1280"
+    }
+  },
+  "MME19": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "164.446594",
+        "image_bytes": "870133",
+        "ok": "True",
+        "rss_MiB": "562.58203125",
+        "wall_s": "111.783513",
+        "work_MiB": "0.8432817459106445"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "224.7654",
+        "image_bytes": "870133",
+        "ok": "True",
+        "rss_MiB": "270.27734375",
+        "wall_s": "133.460075",
+        "work_MiB": "15.338801383972168"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "1808.207528",
+      "height": "720",
+      "sample": "MME19",
+      "source": "ctqn-UJGX5M.mp4",
+      "source_sha256": "15598ba95c5567e405b99a8add36038abf6e5b7e8557d751c9dcd2eb57e5bd9f",
+      "width": "1280"
+    }
+  },
+  "MME20": {
+    "arms": {
+      "Shared-04 B": {
+        "cpu_s": "185.932318",
+        "image_bytes": "1614659",
+        "ok": "True",
+        "rss_MiB": "497.140625",
+        "wall_s": "126.005189",
+        "work_MiB": "1.5533132553100586"
+      },
+      "VisuReach rc.4": {
+        "cpu_s": "132.893105",
+        "image_bytes": "1614659",
+        "ok": "True",
+        "rss_MiB": "266.83984375",
+        "wall_s": "87.987184",
+        "work_MiB": "14.768845558166504"
+      }
+    },
+    "fields": {
+      "dataset": "Video-MME",
+      "duration_s": "2071.475374",
+      "height": "720",
+      "sample": "MME20",
+      "source": "AkHbB9GuCkE.mp4",
+      "source_sha256": "51e668245264bfa0cf17c72630973820b1521e90c6af7d3e26e052fa99ddb8ba",
+      "width": "1280"
+    }
+  }
+}
