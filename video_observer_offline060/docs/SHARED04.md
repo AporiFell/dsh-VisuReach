@@ -51,6 +51,12 @@ TMPDIR="$P/tmp" node "$P/package/video_observer_offline060/mcp_stdio.js" "$P/con
 
 Keep integration, purpose checks and claim verification enabled. Optional `timeoutMs` bounds each Python worker call and defaults to 540000. Keep `diagnostics` off unless collecting private local traces. Configure host-level resource limits for concurrent users.
 
+## Stream selection and initialization in Shared-05
+
+Use the absolute input stream number returned by `video_open` and `frame_addresses`, including for an AKS-L request. A leading audio track can put the main video at index 1. The worker excludes cover art, timed thumbnails and flagged still images. It accepts a single moving track or one unambiguous default among several. Inputs with no usable video, competing defaults, unsupported rotation or an invalid timeline fail closed. Remux ambiguous sources with a single intended moving stream before opening them.
+
+B and D1 validate the source and build the exact timeline on open. Original delivery and independent verification need no visual analysis session. The first analysis call loads and checks the external runtime, and the first relation request builds its comparison plan. An open alone therefore does not test the analysis installation. Test an actual `observe` as part of deployment. F and G still prepare the complete scan on open and report any fallback. Use the same evidence and purpose checks in all profiles.
+
 ## Use
 
 Send one JSON-RPC message per line. Substitute the authorized input path.

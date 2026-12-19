@@ -1,5 +1,6 @@
 """Private line protocol. Only the VisuReach host sends the initial source binding."""
 from functools import cache
+from contextlib import ExitStack
 from hashlib import sha256
 import json
 import os
@@ -30,18 +31,15 @@ def verify_runtime():
 
 
 verify_runtime()
-from prepare import task_context
-import closure
-import cv2
-import d1_fast
-import measurements
-from closure import Grant, digest, wire
-from planner import require
-from worker import EW
+from source05 import Source, digest, wire, require
 
 
 @cache
 def bind():
+    import cv2
+    import d1_fast
+    import measurements
+    from worker import EW
     cv2.setNumThreads(1)
     cv2.ocl.setUseOpenCL(False)
     ew = measurements.checkout(os.environ['Q5_EW'], EW, ['p1','evidenweft_runtime'])
@@ -60,10 +58,6 @@ def bind():
     return dict(ew=EW, runtime=rt.name)
 
 
-# One isolated interpreter per task, including all imports of the frozen D1 code.
-closure.bind = bind
-
-
 def query(task, name, args):
     require(type(args) is dict, 'expected object')
     if name == 'retrieve':
@@ -73,6 +67,7 @@ def query(task, name, args):
             return dict(status='DISABLED', evidence='NOT_OBSERVED')
         form = args.get('form', {})
         require(type(form) is dict and len(wire(form)) <= 8192, 'form')
+        import measurements
         answer = measurements.retrieve(dict(query=wire(form).decode(), limit=16), root)
         require(answer['advisory_only'] and not answer['candidates'], 'advisory scope')
         return dict(answer, evidence='NOT_OBSERVED')
@@ -125,26 +120,48 @@ def respond(value):
 
 def serve():
     job = request()
-    grant = Grant(job['id'], job['sha'], 1)
-    bind()
-    with task_context(Path(job['path']), grant, lambda g: g == grant, job['profile'], HOST) as (t,m,mode):
-        respond(dict(meta=t.meta, clock=t.binding, keys=digest(m.key), profile=mode,
-                     rows=[[v['pts'], v['seconds'], m.key[i], v['duration']] for i,v in enumerate(t.clock)],
-                     events=m.events))
-        m.events.clear()
+    with ExitStack() as stack:
+        mode=job['profile']
+        require(mode in ('D1','B','F','G'),'profile')
+        source=Source(job)
+        stack.callback(source.close)
+
+        def activate():
+            from prepare import task_context
+            import closure
+            closure.bind=bind
+            bind()
+            grant=closure.Grant(job['id'],job['sha'],1)
+            return stack.enter_context(task_context(source,grant,lambda g:g==grant,mode,HOST))
+
+        task=None
+        if mode in ('D1','B'):
+            source.probe_clock()
+        else:
+            task,media,mode=activate()
+        respond(source.publish(mode))
+        source.events.clear()
         while True:
-            name, args = request()
-            if name == 'close':
+            name,args=request()
+            if name=='close':
                 break
-            t.guard()
-            m.guard()
-            value = query(t, name, args)
-            t.guard()
-            m.guard()
-            respond(dict(value=value, events=m.events, counters=t.shared.snapshot()))
-            m.events.clear()
-    respond(dict(closed=t.closed and m.closed))
+            source.guard()
+            if task is None:
+                task,media,mode=activate()
+                source.events.append(dict(kind='analysis_initialized'))
+            # Session.observe already authenticates the source and clock on
+            # both boundaries. Avoid serializing the whole clock another twice.
+            if name != 'observe':
+                task.guard()
+            media.guard()
+            value=query(task,name,args)
+            if name != 'observe':
+                task.guard()
+            media.guard()
+            respond(dict(value=value,events=source.events,counters=task.counters()))
+            source.events.clear()
+    respond(dict(closed=source.closed and (task is None or task.closed and media.closed)))
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     serve()

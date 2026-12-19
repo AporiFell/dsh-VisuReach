@@ -2,41 +2,31 @@
 from contextlib import contextmanager, ExitStack
 from fractions import Fraction
 from hashlib import sha256
-import json
 from pathlib import Path
 from queue import SimpleQueue, Empty
 import subprocess
 from threading import Thread, Timer
 import time
-from types import SimpleNamespace
 
 import session
-from adaptive import ClockLease, seal
+from adaptive import seal
 from closure import digest, wire
 from fused03 import Fused, Incoming, Capture, messages
-from joint03 import connect
+from stream05 import bind_decoders
 from media02 import Media, REL_HASH, CLOCK_LIMIT
 from planner import require
 from shared import clone
 
 
-def header(probe, path):
-    fields = ('format=format_name:stream=index,width,height,codec_name,pix_fmt,field_order,'
-              'time_base,nb_frames,start_pts,duration_ts:stream_side_data=rotation')
-    raw = subprocess.check_output([str(probe), '-v', 'error', '-protocol_whitelist', 'file',
-        '-select_streams', 'v', '-show_entries', fields, '-of', 'json', str(path)],
-        timeout=15, stderr=subprocess.DEVNULL)
-    doc = json.loads(raw)
-    s, = doc['streams']
-    require('mp4' in doc['format']['format_name'].split(',') and s['index'] == 0 and
-            s['codec_name'] == 'h264' and s['pix_fmt'] == 'yuv420p' and
-            s['field_order'] == 'progressive' and not any(
-                v.get('rotation') for v in s.get('side_data_list', [])), 'compatibility stream')
-    n = int(s['nb_frames'])
-    require(0 < n <= 150000 and 0 < Fraction(s['time_base']) and
-            0 < s['width'] <= 8192 and 0 < s['height'] <= 8192 and
+def header(source):
+    s=source.header
+    require('mp4' in source.container['format_name'].split(',') and
+            s['codec_name']=='h264' and s['pix_fmt']=='yuv420p' and
+            s['field_order']=='progressive', 'compatibility stream')
+    n=int(s['nb_frames'])
+    require(0<n<=150000 and 0<s['width']<=8192 and 0<s['height']<=8192 and
             type(s['start_pts']) is int and valid_ticks(s['duration_ts']), 'header')
-    return s, n
+    return s,n
 
 
 def valid_ticks(value):
@@ -72,16 +62,18 @@ def check_packets(path, stream, clock, keys):
 class FirstUse(Fused):
     """Only the parser and capture buffers are inherited. No certificate admission."""
 
-    def attach(self, rel, path, expected):
+    def prepare_scan(self, source):
         from evidenweft_runtime import indexing as ix
+        from evidenweft_runtime import relations as rel
+        self.source = source
         start = time.monotonic()
         self.guard(content=True)
-        require(path == self.path and expected == self.grant.source and seal(rel.__file__) == REL_HASH
+        require(source.path == self.path and source.sha == self.grant.source and seal(rel.__file__) == REL_HASH
                 and seal(ix.__file__) ==
                 'd88ea3eab37c8a7c419eba559ed52accb59304cdb46bdea9db765405ae796fac',
                 'unreviewed analysis runtime')
         try:
-            result = self.fresh(ix)
+            self.fresh(ix)
         except (ValueError, KeyError, TypeError, Empty, ArithmeticError, OSError,
                 subprocess.SubprocessError) as exc:
             # No partially scanned state may be leased to D1.
@@ -91,15 +83,16 @@ class FirstUse(Fused):
             self.guard(content=True)
             self.events.append(dict(kind='fusion_fallback', reason=type(exc).__name__,
                                     wall=time.monotonic()-start))
-            return Media.attach(self, rel, path, expected)
+            source.probe_clock()
+            return
         self.guard(content=True)
         self.events.append(dict(kind='fused', frames=len(self.clock), keys=digest(self.key),
             bgr=sha256(b''.join(self.hashes)).hexdigest(), gray_bytes=self.gray.n,
             wall=time.monotonic()-start, packet_clock_checked=True))
-        return result
+        source.admit(self.meta, self.clock, self.key)
 
     def fresh(self, ix):
-        s, n = header(self.probe, self.path)
+        s, n = header(self.source)
         size = (320, max(8, round(s['height']*320/s['width'])))
         require(size[1] <= 720, 'portrait size')
         # The second map copies compressed packets, with no second decoder or input.
@@ -107,10 +100,10 @@ class FirstUse(Fused):
         packets = Path('packets.crc')
         cmd = [str(self.decoder), '-v','info','-nostats','-nostdin','-xerror',
                '-protocol_whitelist','file','-threads','1','-filter_threads','1',
-               '-noautorotate','-copyts','-i',str(self.path),'-map','0:v:0',
+               '-noautorotate','-copyts','-i',str(self.path),'-map',f'0:{self.source.index}',
                '-vf',f'showinfo=checksum=0,scale=320:{size[1]},format=bgr24',
                '-fps_mode','passthrough','-threads:v','1','-f','rawvideo','-',
-               '-map','0:v:0','-c:v','copy','-f','framecrc',str(packets)]
+               '-map',f'0:{self.source.index}','-c:v','copy','-f','framecrc',str(packets)]
         capture, queue = Capture(self.gray), SimpleQueue()
         with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
             drain = Thread(target=messages, args=(proc.stderr, queue, n), daemon=True)
@@ -141,31 +134,26 @@ class FirstUse(Fused):
                     end=clock[-1]['seconds']+clock[-1]['duration'],source_frame_count=n)
         require(len(wire(clock)) <= CLOCK_LIMIT, 'clock extent')
         self.meta, self.clock, self.key, self.scan = meta, clock, tuple(incoming.keys), scan
-        return ClockLease(SimpleNamespace(probe_source=lambda p: (meta, clock)),
-                          self.path, self.grant.source)
 
 
 @contextmanager
-def task_context(path, grant, authorize, mode, runtime):
+def task_context(source, grant, authorize, mode, runtime):
     require(mode in ('D1','B','F','G'), 'profile')
     hashes = []
     with ExitStack() as stack:
-        media = (FirstUse(path, grant, authorize, hashes, 96 if mode == 'G' else 0)
-                 if mode in ('F','G') else Media(path, grant, authorize))
+        args=source.path,grant,authorize
+        media = (FirstUse(*args, hashes, 96 if mode == 'G' else 0)
+                 if mode in ('F','G') else Media(*args))
         stack.callback(media.close)
         stack.callback(hashes.clear)
-        task = session.Session(path, grant, authorize, media, runtime)
+        media.events=source.events
+        bind_decoders(source)
+        if mode in ('F','G'):
+            media.prepare_scan(source)
+            if media.scan is None:
+                mode='D1'
+        media.clock,media.meta,media.key=source.clock,source.meta,source.key
+        task = session.Session(*args, media, runtime, source, hashes, mode)
         stack.callback(task.close)
-        require(task.meta == media.meta and task.clock == media.clock, 'clock handoff')
-        active = 'D1' if mode in ('F','G') and media.scan is None else mode
-        connect(task, media, hashes, [])
-        if active == 'D1':
-            # Same scan digest accounting, only the original sequential reader.
-            task.shared.ix.raster_stream = task.index.raster_stream
-        elif active in ('F','G'):
-            task.shared.cached_scan = media.scan
-            task.shared.count['scan_frames'] = len(hashes)
-            if media.gray.limit:
-                task.shared.gray = media.gray
         task.guard()
-        yield task, media, active
+        yield task,media,mode

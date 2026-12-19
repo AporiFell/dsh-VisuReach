@@ -100,17 +100,20 @@ async function identity(path) {
   return [s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join('/')
 }
 
-function timelineOf({rows,meta},sha) {
+function timelineOf({rows,meta,stream},sha) {
+  check(Number.isSafeInteger(stream) && stream >= 0 && stream <= 65535, 'Invalid video stream')
   check(meta.sha256===sha && /^[1-9]\d*\/[1-9]\d*$/.test(meta.time_base) &&
     rows.length && rows.length === meta.source_frame_count, 'Invalid clock binding')
   let last = -1
-  return rows.map(([pts,seconds,key,duration],index)=>{
+  for (let index=0; index<rows.length; index++) {
+    const [pts,seconds,key,duration] = rows[index]
     if (key===index) last = index
     check(Number.isSafeInteger(pts) && Number.isFinite(seconds) && duration>=0 &&
       Number.isFinite(duration) && key===last && (!index ||
-      (rows[index-1][0]<pts && rows[index-1][1]<seconds)), 'Invalid integer clock')
-    return {pts,seconds,index,key:key===index,duration}
-  })
+      (rows[index-1].pts<pts && rows[index-1].seconds<seconds)), 'Invalid integer clock')
+    rows[index] = {pts,seconds,index,duration}
+  }
+  return rows
 }
 
 export function sharedExecution(ctx, register, config, api) {
@@ -162,16 +165,16 @@ export function sharedExecution(ctx, register, config, api) {
     const manifest = {video_path:source,video_sha256:sha,probe:{width:meta.width,height:meta.height},
       time_base:meta.time_base,start:meta.start,end:meta.end,duration_seconds:meta.end-meta.start,
       source_frame_count:timeline.length,pool:[],clock_only:true,catalog_path:join(job.folder,'catalog.json')}
-    const binding = {manifest,timeline,ledger:api.ledger(job.id),catalog:{frames:[]},
+    const binding = {stream:result.stream,manifest,timeline,ledger:api.ledger(job.id),catalog:{frames:[]},
       catalogByFrame:new Map(),goal:null,taskId:null,executionId:job.id}
     await checkGrant(job)
     await api.assertSource(binding)
     await binding.ledger.append({event:'video_open',at:new Date().toISOString(),path:source,
-      video_sha256:sha,reused_index:false,execution:job.id,profile:result.profile,clock:result.clock})
+      video_sha256:sha,reused_index:false,execution:job.id,stream:result.stream,profile:result.profile,clock:result.clock})
     job.binding = binding
     api.bindings.set(session,binding)
     audit({stage:'open',events:result.events,clock:result.clock,keys:result.keys})
-    return {video_sha256:sha,width:meta.width,height:meta.height,time_base:meta.time_base,
+    return {video_sha256:sha,stream:result.stream,width:meta.width,height:meta.height,time_base:meta.time_base,
       source_frames:timeline.length,first:timeline[0].pts,last:timeline.at(-1).pts,
       duration_seconds:manifest.duration_seconds,clock:result.clock,requested:profile,profile:result.profile,
       reused_index:false,catalogue:'NOT_COMPUTED',evidence:'NOT_OBSERVED',checkpoint:'PARTIAL'}
@@ -179,7 +182,7 @@ export function sharedExecution(ctx, register, config, api) {
 
   async function promote(job,signal) {
     const b = job.binding
-    const clock = JSON.stringify({source:b.manifest.video_sha256,base:b.manifest.time_base,
+    const clock = JSON.stringify({source:b.manifest.video_sha256,stream:b.stream,base:b.manifest.time_base,
       rows:b.timeline.map(r=>[r.pts,r.seconds,r.duration])})
     const file = join(job.folder,'clock.json')
     await writeFile(file,clock,{flag:'wx',mode:0o600})
@@ -215,7 +218,7 @@ export function sharedExecution(ctx, register, config, api) {
         const ids = args.ordinals
         check(Array.isArray(ids) && ids.length && ids.length<=96 && ids.every(i=>
           Number.isSafeInteger(i) && i>=0 && i<b.timeline.length),'Invalid ordinal')
-        result = {time_base:b.manifest.time_base,stream:0,pts:ids.map(i=>b.timeline[i].pts),
+        result = {time_base:b.manifest.time_base,stream:b.stream,pts:ids.map(i=>b.timeline[i].pts),
           evidence:'NOT_OBSERVED'}
       } else if (['observe','retrieve','locate'].includes(tool.name)) {
         const {value,events,counters} = await job.worker.call([tool.name,args],exec.signal)

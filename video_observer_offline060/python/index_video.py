@@ -60,13 +60,14 @@ def main():
         with video.open('rb') as source_file:
             if hashlib.file_digest(source_file, 'sha256').hexdigest() != lease['source']:
                 raise ValueError('Changed source')
-        def exact(args):
-            if args[0] != 'ffprobe' or '-show_frames' not in args or Path(args[-1]) != video:
-                raise ValueError('Unexpected clock request')
-            return json.dumps(dict(streams=[dict(time_base=lease['base'])], frames=[
-                dict(pts=pts, pts_time=f'{seconds:.6f}', duration_time=f'{duration:.6f}')
-                for pts, seconds, duration in lease['rows']]))
-        resumable.command = exact
+        sys.path.insert(0, str(HERE/'shared04'))
+        from source05 import primary
+        from stream05 import bind_catalogue
+        header, container = primary('ffprobe', video)
+        if header['index'] != lease['stream'] or header['time_base'] != lease['base']:
+            raise ValueError('Changed video stream')
+        bind_catalogue(resumable, lease['stream'], header, container, video,
+                       lambda: lease['rows'], lease['base'])
     frames, source, combined, window_count, resumed = scan(video, out, args.fps, args.limit, SOURCE_CONFIG["width"], args.window_seconds,
                                                             args.disable_dimensions, args.interrupt_after_windows)
     library = merge(frames, source, combined)

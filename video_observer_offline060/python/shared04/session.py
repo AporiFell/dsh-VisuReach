@@ -3,14 +3,16 @@ from itertools import groupby
 import json
 from pathlib import Path
 
-from adaptive import State, seal
+from adaptive import seal
+from demand05 import BoundState
+from types import SimpleNamespace
 from closure import Query, digest, wire
 from planner import require
 from shared import Shared
 
 
 class Session:
-    def __init__(self, path, grant, authorize, media, runtime):
+    def __init__(self, path, grant, authorize, media, runtime, source, hashes, mode):
         from evidenweft_runtime import relations, indexing, dacf_amr
         self.path = path
         self.grant, self.authorize = grant, authorize
@@ -19,17 +21,33 @@ class Session:
         self.state = self.shared = self.full = None
         self.rel, self.index, self.amr = relations, indexing, dacf_amr
         self.guard()
-        self.lease = media.attach(relations, path, grant.source)
-        self.meta, self.clock = self.lease.snapshot()
-        self.binding = digest([self.meta, self.clock])
-        self.pts = tuple(row["pts"] for row in self.clock)
-        try:
-            self.start()
-            self.shared = Shared(self.state, indexing, True, self.check)
-            self.guard()
-        except BaseException:
-            self.close()
-            raise
+        self.lease = source
+        self.meta,self.clock=source.meta,source.clock
+        self.binding=source.binding
+        self.pts=tuple(row['pts'] for row in self.clock)
+        self.media,self.hashes,self.mode=media,hashes,mode
+
+    def visual(self):
+        # The input plan for DACF and spatial access needs no E graph or root state.
+        if self.shared is not None:
+            return
+        from joint03 import connect
+        size=(320,max(8,round(self.meta['height']*320/self.meta['width'])))
+        ports=SimpleNamespace(r=SimpleNamespace())
+        bindings=SimpleNamespace(path=self.path,meta=self.meta,clock=self.clock,r=self.rel,
+                                 visual=SimpleNamespace(size=size),task=SimpleNamespace(task=ports))
+        self.shared=Shared(bindings,self.index,True,self.check)
+        connect(self,self.media,self.hashes,[])
+        if self.mode=='D1':
+            self.shared.ix.raster_stream=self.index.raster_stream
+        if self.mode in ('F','G'):
+            self.shared.cached_scan=self.media.scan
+            self.shared.count['scan_frames']=len(self.hashes)
+            if self.media.gray.limit:
+                self.shared.gray=self.media.gray
+
+    def counters(self):
+        return self.shared.snapshot() if self.shared else {}
 
     def _manifest(self):
         # Exactly the DDEE measurement projection. No invented D1-D6 nominations.
@@ -45,7 +63,7 @@ class Session:
     def guard(self):
         self.check()
         if hasattr(self, "lease"):
-            require(self.lease.stat() == self.lease.identity and
+            require(self.lease.stat() == self.lease.revision and
                     digest([self.meta, self.clock]) == self.binding, "source/clock revision")
         require(seal(self.path) == self.grant.source, "source mismatch")
 
@@ -62,11 +80,15 @@ class Session:
         # Never improvise a partial E when planner boundaries are unproved.
         def unavailable():
             raise ValueError("whole native fallback needs a separately admitted full index")
-        self.state = State(self.path, self.meta, self.clock, self.grant, unavailable,
-                           "warm", clock_lease=self.lease)
+        self.state = BoundState(self.path,self.meta,self.clock,self.grant,unavailable,self.lease)
+        self.shared.state=self.state
+        self.state.task.task.r.read_rasters=self.shared.schedule
+        self.state.task.task.calculate=self.shared.stream
         self.state.task.authorize = self.authorize
 
     def relations(self, q):
+        if self.state is None:
+            self.start()
         rows, m, _ = self.state.evaluate(q)
         return rows, dict(new=len(m["new"]), reused=m["reused"], support=len(m["support"]),
                           competition=len(m["competition"]), retained_roots=m["entries"],
@@ -121,7 +143,7 @@ class Session:
         try:
             self.guard()
             tb = tuple(map(int,self.meta["time_base"].split("/")))
-            exact = Timeline(self.grant.source,0,tb,self.pts,
+            exact = Timeline(self.grant.source,self.lease.index,tb,self.pts,
                              (self.meta["width"],self.meta["height"]))
             require((request["sha256"],request["stream"],tuple(request["time_base"])) ==
                     (exact.sha256,exact.stream,tb), "foreign AKS-L input")
@@ -140,6 +162,8 @@ class Session:
             require(type(lo) is int and type(hi) is int and
                     self.pts[0] <= lo <= hi <= self.pts[-1], "invalid range")
             q = Query(self.grant.source, 0, self.meta["time_base"], lo, hi, op)
+            if op in ('R0','R1','R3','R4','E','spatial','dacf','gap'):
+                self.visual()
             m = {}
             if roi is not None and op != "amr":
                 data = None

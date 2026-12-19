@@ -132,7 +132,8 @@ export function installExtensions(ctx, config, backend) {
     const matches = timeline.filter((row) => row.pts === pts)
     if (matches.length !== 1) throw new Error('PTS is absent or ambiguous in this source.')
     const row = matches[0]
-    return { pts, seconds: row.seconds, time_base: binding.manifest.time_base, source_frame: row.index }
+    return { pts, seconds: row.seconds, time_base: binding.manifest.time_base, source_frame: row.index,
+      ...(binding.executionId ? { stream: binding.stream } : {}) }
   }
 
   tool('evidence_detail', 'Read any field of a saved tool result, losslessly and in pages. Start at path=[] and follow field names or array indices. No cumulative query limit.',
@@ -399,6 +400,7 @@ export function installExtensions(ctx, config, backend) {
           const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20)
           const result = { evidence_id: id, frame, original_sha256: cite.png_sha256, redecoded_sha256: got,
             width, height, integrity: got === cite.png_sha256 && cite.source_frame === frame.source_frame
+              && (!b.executionId || cite.stream === b.stream)
               && width === b.manifest.probe.width && height === b.manifest.probe.height ? 'verified' : 'mismatch' }
           checkedOriginals.set(id, result)
           return result

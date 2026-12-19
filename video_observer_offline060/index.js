@@ -186,12 +186,13 @@ function listEvidence(records, videoSha) {
         pts: frame.pts,
         source_frame: frame.source_frame,
         time_base: frame.time_base,
+        ...(frame.stream !== undefined ? {stream: frame.stream} : {}),
         png_sha256: frame.png_sha256,
         via: record.event,
         task_id: record.task_id,
         at: record.at,
         reason: record.reason,
-        in_catalog: frame.in_catalog ?? true,
+        in_catalog: frame.in_catalog === undefined ? true : frame.in_catalog,
         receipts: 1,
       })
     }
@@ -533,6 +534,12 @@ function nearestFrame(timeline, target) {
   return best
 }
 
+function videoMap(binding) {
+  if (!binding.executionId) return '0:v:0'
+  if (!Number.isSafeInteger(binding.stream) || binding.stream < 0) throw new Error('Missing video stream binding.')
+  return '0:' + binding.stream
+}
+
 async function decodeFrame(binding, config, sourceFrame, target, signal) {
   const ffmpeg = config?.ffmpegPath || 'ffmpeg'
   // Select by frame index so the pixel comes from exactly the catalogued frame,
@@ -541,7 +548,7 @@ async function decodeFrame(binding, config, sourceFrame, target, signal) {
   await run(ffmpeg, [
     '-v', 'error', '-xerror', '-noautorotate',
     '-i', binding.manifest.video_path,
-    '-map', '0:v:0', '-vf', filter,
+    '-map', videoMap(binding), '-vf', filter,
     '-fps_mode', 'passthrough', '-frames:v', '1', '-y', target,
   ], signal, dirname(target))
   if (!existsSync(target)) {
@@ -559,7 +566,7 @@ async function verifiedSeek(binding, config, indices, output, signal) {
   const begins = Math.max(0, rows[0].seconds - binding.manifest.start - 3)
   try {
     const {stderr} = await run(config.ffmpegPath || 'ffmpeg', ['-hide_banner','-loglevel','info','-xerror','-ss',String(begins),'-copyts',
-      '-noautorotate','-i',binding.manifest.video_path,'-map','0:v:0','-vf',`select=${select},showinfo,format=rgb24`,
+      '-noautorotate','-i',binding.manifest.video_path,'-map',videoMap(binding),'-vf',`select=${select},showinfo,format=rgb24`,
       '-fps_mode','passthrough','-start_number','0','-frames:v',String(pts.length),'-y',output],signal,dirname(output))
     const received = [...stderr.matchAll(/\bpts:\s*(-?\d+)\s+pts_time:/g)].map((m)=>Number(m[1]))
     const base = /config in time_base: ([\d/]+)/.exec(stderr)?.[1]
@@ -609,7 +616,7 @@ async function nativeBatch(binding, config, rows, signal) {
     if (!await verifiedSeek(binding, config, missing, join(stage,'%d.png'), signal)) {
       for (const file of await readdir(stage)) await rm(join(stage,file),{force:true})
       await run(config.ffmpegPath || 'ffmpeg', ['-v', 'error', '-xerror', '-noautorotate', '-i', binding.manifest.video_path,
-        '-map', '0:v:0', '-vf', `select=${filter},format=rgb24`, '-fps_mode', 'passthrough', '-start_number', '0',
+        '-map', videoMap(binding), '-vf', `select=${filter},format=rgb24`, '-fps_mode', 'passthrough', '-start_number', '0',
         '-frames:v', String(missing.length), join(stage, '%d.png')], signal, stage)
     }
     await assertSource(binding)
@@ -1573,6 +1580,7 @@ export function apply(ctx, config = {}) {
             pts: row.pts,
             source_frame: row.source_frame,
             in_catalog: false,
+            ...(binding.executionId ? { stream: binding.stream } : {}),
             png_sha256: createHash('sha256').update(buffer).digest('hex'),
           })
           lines.push(
@@ -1602,6 +1610,7 @@ export function apply(ctx, config = {}) {
           pts: row.pts,
           source_frame: row.source_frame,
           in_catalog: true,
+          ...(binding.executionId ? { stream: binding.stream } : {}),
           png_sha256: frameHash,
         })
         // Provenance the evidence contract requires: source file hash, source
@@ -1645,6 +1654,7 @@ export function apply(ctx, config = {}) {
           pts: entry.pts,
           source_frame: entry.index,
           in_catalog: binding.manifest.clock_only ? null : false,
+          ...(binding.executionId ? { stream: binding.stream } : {}),
           png_sha256: createHash('sha256').update(buffer).digest('hex'),
         })
         lines.push(
@@ -1796,6 +1806,7 @@ export function apply(ctx, config = {}) {
           seconds: frame.seconds,
           time_base: binding.manifest.time_base,
           in_catalog: binding.manifest.clock_only ? null : nominated.has(frame.pts),
+          ...(binding.executionId ? { stream: binding.stream } : {}),
           png_sha256: frameHash,
           attachment_sha256: ref.attachmentId.slice('sha256:'.length),
           presentation: 'native_rgb_png',
