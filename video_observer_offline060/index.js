@@ -557,7 +557,11 @@ async function decodeFrame(binding, config, sourceFrame, target, signal) {
 }
 
 async function verifiedSeek(binding, config, indices, output, signal) {
-  if (config.seekSource === false || binding.manifest.duration_seconds < 30) return false
+  if (config.seekSource === false) return false
+  // Shared tasks may only seek on their authenticated physical stream and clock.
+  // Never fall through to the legacy timestamp heuristic.
+  if (binding.executionId) return binding.seekOriginals(indices, output, signal)
+  if (binding.manifest.duration_seconds < 30) return false
   const timeline = await sourceTimeline(binding, config, signal)
   const rows = indices.map((i) => timeline[i])
   if (rows.some((r) => !r) || rows[0].seconds - binding.manifest.start < 30) return false
@@ -605,7 +609,10 @@ async function nativeBatch(binding, config, rows, signal) {
   const missing = [...new Set(rows.filter((_, i) => !existsSync(targets[i])).map((r) => r.source_frame))].sort((a, b) => a - b)
   if (!missing.length) return targets
   if (missing.length === 1 || config.batchSourceDecode === false) {
-    return Promise.all(rows.map((row) => nativeFrame(binding, config, row, signal)))
+    if (!binding.executionId) return Promise.all(rows.map(row => nativeFrame(binding, config, row, signal)))
+    const paths = []
+    for (const row of rows) paths.push(await nativeFrame(binding, config, row, signal))
+    return paths
   }
   await mkdir(folder, { recursive: true })
   const stage = await mkdtemp(join(folder, 'batch-'))
@@ -678,7 +685,6 @@ const imageArraySchema = {
 
 export function apply(ctx, config = {}) {
   const guided = registerGuided(ctx, config.guide !== false)
-  if (config.sharedExecution) config = { ...config, seekSource: false }
   const register = !config.sharedExecution ? guided : sharedExecution(ctx, guided, config, {
     bindings: activeBindings, python: resolvePython(config), hash: sha256File, excluded: EXCLUDED_SHA256,
     index: indexVideo, catalogIndex, assertSource,

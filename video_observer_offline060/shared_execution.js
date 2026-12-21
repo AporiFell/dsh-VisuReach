@@ -32,6 +32,7 @@ function check(test, message) {
 function interpreter(command, config, folder, options) {
   const env = {...process.env, TMPDIR:folder, PYTHONDONTWRITEBYTECODE:'1', PYTHONHASHSEED:'0',
     OPENBLAS_NUM_THREADS:'1', OMP_NUM_THREADS:'1', MKL_NUM_THREADS:'1',
+    VISUREACH_NATIVE_FFMPEG:config.ffmpegPath?.includes('/') ? resolve(config.ffmpegPath) : config.ffmpegPath || 'ffmpeg',
     Q5_EW:resolve(options.evidenWeft || process.env.Q5_EW || ''),
     Q5_PL:options.prediLoom ? resolve(options.prediLoom) : ''}
   if (config.ffmpegPath) env.PATH = dirname(resolve(config.ffmpegPath))+delimiter+env.PATH
@@ -171,6 +172,24 @@ export function sharedExecution(ctx, register, config, api) {
     await api.assertSource(binding)
     await binding.ledger.append({event:'video_open',at:new Date().toISOString(),path:source,
       video_sha256:sha,reused_index:false,execution:job.id,stream:result.stream,profile:result.profile,clock:result.clock})
+    binding.seekOriginals = async (ids, target, signal) => {
+      // Tiny forward reads cost less than starting a speculative decoder.
+      if (result.profile === 'D1' || ids.at(-1) < 300) return false
+      try {
+        await checkGrant(job)
+        const request = {ids, target, clock:result.clock, keys:result.keys, stream:binding.stream,
+          pts:ids.map(i => timeline[i].pts)}
+        const {accepted, event} = await job.worker.call(['native', request], signal)
+        await checkGrant(job)
+        signal?.throwIfAborted()
+        audit({stage:'native',events:[event]})
+        return accepted === true
+      } catch (error) {
+        // An expired grant, worker death or cancellation is not a seek miss.
+        await close(session)
+        throw error
+      }
+    }
     job.binding = binding
     api.bindings.set(session,binding)
     audit({stage:'open',events:result.events,clock:result.clock,keys:result.keys})

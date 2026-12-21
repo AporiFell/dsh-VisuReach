@@ -290,7 +290,8 @@ export function installExtensions(ctx, config, backend) {
     { pts_a: integer, pts_b: integer, include_matches: { type: 'boolean' } }, ['pts_a', 'pts_b'], async (b, a, exec) => {
       if (a.pts_a === a.pts_b) throw new Error('Compare two distinct source frames.')
       const frames = await Promise.all([exact(b, exec, a.pts_a), exact(b, exec, a.pts_b)])
-      const paths = await Promise.all(frames.map((f) => backend.native(b, f, exec.signal)))
+      const paths = b.executionId ? await backend.nativeBatch(b, frames, exec.signal)
+        : await Promise.all(frames.map((f) => backend.native(b, f, exec.signal)))
       const original = await Promise.all(paths.map(async (p, i) => ({ ...frames[i], png_sha256: digest(await readFile(p)) })))
       const root = 'pair-' + digest(JSON.stringify([b.manifest.video_sha256, ...original])).slice(0, 20)
       const result = await compute(b, exec, 'pair', { paths, root })

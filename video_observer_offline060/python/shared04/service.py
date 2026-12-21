@@ -146,6 +146,13 @@ def serve():
             if name=='close':
                 break
             source.guard()
+            if name == 'native':
+                # Private host RPC. No analysis session, catalogue or DACF required.
+                from native05 import deliver
+                reply = deliver(source, args)
+                source.guard()
+                respond(reply)
+                continue
             if task is None:
                 task,media,mode=activate()
                 source.events.append(dict(kind='analysis_initialized'))

@@ -44,7 +44,7 @@ mkdir "$P/tmp"
 TMPDIR="$P/tmp" node "$P/package/video_observer_offline060/mcp_stdio.js" "$P/config.json" /absolute/authorized/media
 ```
 
-- **B** is the default within shared execution. Use it for local queries or an unknown observation plan. Exact random access becomes available after a full DACF pass in the same task.
+- **B** is the default within shared execution. Use it for local queries or an unknown observation plan. Bounded analysis access becomes available after a full DACF pass in the same task. Native PNG requests can seek as soon as the clock is ready.
 - **F** prepares the exact timeline and DACF at open. Choose it when a whole-video scan is already required.
 - **G** additionally retains up to 96 MiB of compatible grayscale scan data.
 - **D1** uses sequential analysis access. F and G report the actual profile after fallback.
@@ -56,6 +56,16 @@ Keep integration, purpose checks and claim verification enabled. Optional `timeo
 Use the absolute input stream number returned by `video_open` and `frame_addresses`, including for an AKS-L request. A leading audio track can put the main video at index 1. The worker excludes cover art, timed thumbnails and flagged still images. It accepts a single moving track or one unambiguous default among several. Inputs with no usable video, competing defaults, unsupported rotation or an invalid timeline fail closed. Remux ambiguous sources with a single intended moving stream before opening them.
 
 B and D1 validate the source and build the exact timeline on open. Original delivery and independent verification need no visual analysis session. The first analysis call loads and checks the external runtime, and the first relation request builds its comparison plan. An open alone therefore does not test the analysis installation. Test an actual `observe` as part of deployment. F and G still prepare the complete scan on open and report any fallback. Use the same evidence and purpose checks in all profiles.
+
+## Exact native PNG access
+
+Shared B, F and G can serve uncached originals using the task's stream, integer PTS, time base and keyframe index. No calibration or full visual scan is required. This covers single, batched and resampled originals. Set the top-level host option `seekSource` to `false` to keep sequential reads. D1, including a fallback to D1, stays sequential.
+
+For supported AVC/HEVC in MP4 with even-sized 8-bit YUV420 frames, the worker first checks a bounded decode starting on an IDR picture. It verifies frame ordinals, PTS, key flags and source dimensions. A separate FFmpeg read selects exact ticks and branches the same frame into a native PNG and a raw SHA-256. Its source planes must match the bounded decoder. The tested PyAV version is 14.2.0. Native reads also accept 19.0.2. Analysis retains its existing version requirement.
+
+The planner admits up to eight windows, 300 frames of preroll, a 384-frame span per window and 1,536 planned frames per batch. The encoder pass allows bounded decoder drain. The speculative deadline is eight seconds. Early requests ending before ordinal 300 use the ordinary decoder. Missing dependencies, unsupported layouts, over-budget plans or a failed pixel check discard the entire speculative batch and retry sequentially. Source changes, cancellation and withdrawn access invalidate the task. With host diagnostics enabled, the `native_seek` event separates decoder and encoder counts and records rejections.
+
+`claim_verify` always decodes independently from the beginning by frame ordinal. Its time can still grow with the distance to the cited frame. It does not accept cached images or seek receipts as verification.
 
 ## Use
 
