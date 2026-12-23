@@ -16,6 +16,7 @@ from urllib.error import HTTPError, URLError
 from .client import chat, Failure
 from .data import prediction
 from .resources import Monitor
+from .file_images import Images
 
 PLUGIN = Path(__file__).resolve().parents[1] / 'video_observer_offline060'
 METADATA = {'catalog_search', 'evidence_search', 'evidence_graph', 'change_search',
@@ -96,7 +97,7 @@ def prepare(rpc, args, video, task, row):
     return tools, [dict(role='system', content=prompt), dict(role='user', content=question)]
 
 
-def invoke(rpc, call, row):
+def invoke(rpc, call, row, uploads=None):
     fn = call['function']
     name = fn['name']
     log = dict(name=name, frames=[], accepted=False)
@@ -117,19 +118,24 @@ def invoke(rpc, call, row):
     row['tool_errors'] += int(log['error'])
     pngs = [b['data'] for b in response['content'] if b['type'] == 'image']
     row['returned_frames'] += len(pngs)
+    blocks = []
     if pngs:
         refs = RECEIPT.findall(text)
         if len(refs) != len(pngs) or name not in IMAGES:
             raise Failure('unmatched_image_receipts')
         for (pts, frame, evidence), data in zip(refs, pngs):
-            sha = hashlib.sha256(base64.b64decode(data, validate=True)).hexdigest()
+            png = base64.b64decode(data, validate=True)
+            sha = hashlib.sha256(png).hexdigest()
             log['frames'].append(dict(pts=int(pts), source_frame=int(frame),
                                       evidence_id=evidence, png_sha256=sha))
-    return text[:12000], [dict(type='image_url', image_url={'url': 'data:image/png;base64,' + data})
-                          for data in pngs]
+            if uploads is None:
+                blocks.append(dict(type='image_url', image_url={'url': 'data:image/png;base64,' + data}))
+            else:
+                blocks.append(uploads.block(png, sha))
+    return text[:12000], blocks
 
 
-def solve(rpc, args, video, task, row, start):
+def solve(rpc, args, video, task, row, start, uploads=None):
     tools, messages = prepare(rpc, args, video, task, row)
     pending = []
     while True:
@@ -151,7 +157,7 @@ def solve(rpc, args, video, task, row, start):
         messages.append(message)
         images = []
         for call in calls:
-            text, blocks = invoke(rpc, call, row)
+            text, blocks = invoke(rpc, call, row, uploads)
             messages.append(dict(role='tool', tool_call_id=call['id'], content=text))
             if blocks:
                 pending.append(row['calls'][-1])
@@ -171,6 +177,7 @@ def run_one(args, task):
     row.update(first_response_s=None, api_ttft_s=None, prediction=None, output=None, calls=[],
                host_calls=0, tool_errors=0, returned_frames=0, image_inputs=0, failure=None, turns=[])
     start = monotonic()
+    uploads = Images(row) if getattr(args, 'image_transport', 'inline') == 'files' else None
     with Monitor() as monitor:
         old = signal.signal(signal.SIGALRM, timeout)
         signal.setitimer(signal.ITIMER_REAL, args.timeout)
@@ -179,7 +186,7 @@ def run_one(args, task):
                 raise Failure('invalid_annotation')
             video = args.media.resolve() / task['video']
             with server(args, video) as rpc:
-                solve(rpc, args, video, task, row, start)
+                solve(rpc, args, video, task, row, start, uploads)
         except Failure as exc:
             row['failure'] = str(exc)
         except HTTPError as exc:
@@ -192,6 +199,8 @@ def run_one(args, task):
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
             signal.signal(signal.SIGALRM, old)
+            if uploads is not None:
+                uploads.close()
     frames = [f for c in row['calls'] if c['accepted'] for f in c['frames']]
     row.update(elapsed_s=monotonic()-start, cpu_s=monitor.seconds,
                peak_rss_mib=monitor.rss or None, peak_pss_mib=monitor.pss or None,

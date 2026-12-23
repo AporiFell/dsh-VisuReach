@@ -30,6 +30,7 @@ for i in 0 1 2; do
   if [[ "$action" == run ]]; then
     python -m benchmark run "${questions[i]}" --media "${media[i]}" --dataset "${names[i]}" \
       --model "$MODEL" --mode "$MODE" --config "${VR_CONFIG:-/workspace/visureach.json}" \
+      --image-transport "${IMAGE_TRANSPORT:-inline}" \
       --condition "${ARM:-B}" --max-calls "${MAX_CALLS:-8}" --timeout "${TIMEOUT:-600}" \
       --out "$target" --resume "${limit[@]}"
   elif [[ "$action" == official ]]; then

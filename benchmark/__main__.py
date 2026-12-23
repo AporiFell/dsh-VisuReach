@@ -43,6 +43,9 @@ def execute(args, tasks):
     args.key_env = 'DEEPSEEK_API_KEY' if url.hostname == 'api.deepseek.com' else 'QA_API_KEY'
     if not os.getenv(args.key_env):
         raise ValueError(f'set {args.key_env} in the environment')
+    transport = getattr(args, 'image_transport', 'inline')
+    if transport == 'files' and (args.endpoint != DEFAULT_ENDPOINT or args.mode != 'vision'):
+        raise ValueError('files requires vision mode and the official DeepSeek endpoint')
     cfg = json.loads(args.config.read_text())
     engine = Path(cfg['evidenweftPath'])
     if not engine.is_absolute() or not (engine / 'evidenweft_runtime').is_dir():
@@ -51,7 +54,7 @@ def execute(args, tasks):
         raise ValueError('requires offline IC-01 config')
     meta = dict(benchmark=tasks[0]['benchmark'], dataset=fingerprint(tasks), ids=[t['id'] for t in tasks],
                 condition=args.condition, model=args.model, endpoint=args.endpoint,
-                mode=args.mode, timeout=args.timeout, max_calls=args.max_calls,
+                mode=args.mode, image_transport=transport, timeout=args.timeout, max_calls=args.max_calls,
                 max_tokens=args.max_tokens, config=digest(args.config),
                 plugin=signature(PLUGIN), engine=signature(engine),
                 driver=signature(Path(__file__).parent),
@@ -113,6 +116,7 @@ def main():
     run.add_argument('--out', required=True, type=Path)
     run.add_argument('--model', required=True)
     run.add_argument('--endpoint', default=DEFAULT_ENDPOINT)
+    run.add_argument('--image-transport', choices=['inline', 'files'], default='inline')
     run.add_argument('--mode', choices=['vision', 'text'], required=True)
     run.add_argument('--condition', choices=['A', 'B'], default='B')
     run.add_argument('--timeout', type=positive, default=600)

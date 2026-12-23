@@ -1,4 +1,5 @@
 """Linux process tree memory samples. CPU uses waited child accounting."""
+from collections import defaultdict
 from pathlib import Path
 import os
 import resource
@@ -13,19 +14,31 @@ def cpu():
     return total
 
 
+def descendants(pid):
+    # Some cloud kernels omit /proc/<pid>/task/<tid>/children. PPid is available
+    # in /proc/<pid>/stat, including for children started by a worker thread.
+    children = defaultdict(list)
+    for proc in Path('/proc').glob('[0-9]*'):
+        try:
+            fields = (proc / 'stat').read_text().rsplit(')', 1)[1].split()
+            children[int(fields[1])].append(int(proc.name))
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+    pending, seen = [pid], set()
+    while pending:
+        current = pending.pop()
+        if current not in seen:
+            yield current
+            seen.add(current)
+            pending.extend(children[current])
+
+
 def memory(pid):
-    todo, seen = [pid], set()
     rss = pss = 0
     complete = True
-    while todo:
-        pid = todo.pop()
-        if pid in seen:
-            continue
-        seen.add(pid)
-        proc = Path('/proc') / str(pid)
+    for current in descendants(pid):
+        proc = Path('/proc') / str(current)
         try:
-            for children in proc.glob('task/*/children'):
-                todo.extend(map(int, children.read_text().split()))
             with (proc / 'smaps_rollup').open() as f:
                 for line in f:
                     if line.startswith('Rss:'):

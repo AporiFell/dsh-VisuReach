@@ -78,3 +78,9 @@ done
 VR_SCORERS=/workspace/qa-scorers VR_TEST_CONFIG=/workspace/visureach.json \
 VR_TEST_SCORER=/workspace/qa-scorers/eval_your_results.py python -m unittest discover -s tests -v
 ```
+
+## 多帧请求的传输方式
+
+默认使用 inline，原图随请求及历史消息一并发送。若网络代理对大请求有大小限制，可在启动前设置 `export IMAGE_TRANSPORT=files`，或给单套 run 增加 `--image-transport files`。此模式只支持 DeepSeek 官方端点和 vision 模式，需选择支持 file 块的模型。变更传输方式请使用新输出目录，单独保留先前失败记录。
+
+驱动通过 [Files API](https://api-docs.deepseek.com/guides/files_api/) 逐帧上传原始 PNG，使用文件 ID 代替内联图片，同一题内按 PNG 哈希复用。每次上传设置一小时过期，结束时主动删除。results.jsonl 的 files 字段记录上传和确认删除的文件数，不保存 ID。上传确认不计为观察，仍需模型成功响应。文件上传和清理时间计入任务耗时，api_calls 只计模型推理请求。使用前确认素材可发送给该服务并允许临时存储。
