@@ -1,4 +1,4 @@
-"""Linux process tree memory samples. CPU uses waited child accounting."""
+"""Linux process tree memory samples. Track live CPU as well as waited descendants."""
 from collections import defaultdict
 from pathlib import Path
 import os
@@ -33,10 +33,23 @@ def descendants(pid):
             pending.extend(children[current])
 
 
-def memory(pid):
+def tree_cpu(pids):
+    # A timeout can orphan workers before Node waits for them. Read parents
+    # first, including CPU of children already reaped when each stat was read.
+    ticks = 0
+    for pid in pids:
+        try:
+            stat = (Path('/proc') / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()
+            ticks += sum(map(int, stat[11:15]))  # utime, stime, cutime, cstime
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+    return ticks / os.sysconf('SC_CLK_TCK')
+
+
+def memory(pid, pids=None):
     rss = pss = 0
     complete = True
-    for current in descendants(pid):
+    for current in descendants(pid) if pids is None else pids:
         proc = Path('/proc') / str(current)
         try:
             with (proc / 'smaps_rollup').open() as f:
@@ -57,11 +70,14 @@ class Monitor:
         self.done = threading.Event()
         self.thread = threading.Thread(target=self.sample, daemon=True)
         self.count = 0
+        self.sampled_seconds = 0
         self.rss = self.pss = 0
 
     def sample(self):
         while True:
-            values = memory(os.getpid())
+            pids = list(descendants(os.getpid()))
+            self.sampled_seconds = max(self.sampled_seconds, tree_cpu(pids) - self.baseline)
+            values = memory(os.getpid(), pids)
             if values:
                 self.count += 1
                 self.rss = max(self.rss, values[0])

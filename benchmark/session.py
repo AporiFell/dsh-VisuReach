@@ -202,7 +202,10 @@ def run_one(args, task):
             if uploads is not None:
                 uploads.close()
     frames = [f for c in row['calls'] if c['accepted'] for f in c['frames']]
-    row.update(elapsed_s=monotonic()-start, cpu_s=monitor.seconds,
+    timed_out = row['failure'] == 'timeout'
+    row.update(elapsed_s=monotonic()-start,
+               cpu_s=max(monitor.seconds, monitor.sampled_seconds) if timed_out else monitor.seconds,
+               cpu_waited_s=monitor.seconds, cpu_sampled_s=monitor.sampled_seconds,
                peak_rss_mib=monitor.rss or None, peak_pss_mib=monitor.pss or None,
                samples=monitor.count, tool_calls=len(row['calls']), api_calls=len(row['turns']),
                observed_frames=len(frames), unique_frames=len({f['pts'] for f in frames}),

@@ -84,3 +84,7 @@ VR_TEST_SCORER=/workspace/qa-scorers/eval_your_results.py python -m unittest dis
 默认使用 inline，原图随请求及历史消息一并发送。若网络代理对大请求有大小限制，可在启动前设置 `export IMAGE_TRANSPORT=files`，或给单套 run 增加 `--image-transport files`。此模式只支持 DeepSeek 官方端点和 vision 模式，需选择支持 file 块的模型。变更传输方式请使用新输出目录，单独保留先前失败记录。
 
 驱动通过 [Files API](https://api-docs.deepseek.com/guides/files_api/) 逐帧上传原始 PNG，使用文件 ID 代替内联图片，同一题内按 PNG 哈希复用。每次上传设置一小时过期，结束时主动删除。results.jsonl 的 files 字段记录上传和确认删除的文件数，不保存 ID。上传确认不计为观察，仍需模型成功响应。文件上传和清理时间计入任务耗时，api_calls 只计模型推理请求。使用前确认素材可发送给该服务并允许临时存储。
+
+### 超时与 CPU
+
+超时终止整个进程组时，尚未被父进程回收的视频处理进程可能无法进入 getrusage 的子进程累加值。结果同时记录 cpu_waited_s 和 cpu_sampled_s。前者由 getrusage 得到，后者在采样内存时按进程树累加用户态、内核态和已回收的子进程时钟，并扣除该题开始前的基线。正常题用前者，超时题用两者中的较大值作为 cpu_s 估计，可能漏掉最后一次采样之后的工作。
