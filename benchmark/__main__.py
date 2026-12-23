@@ -1,5 +1,6 @@
 """Run from the VisuReach checkout with python -m benchmark."""
 import argparse
+from collections import Counter
 import fcntl
 import json
 import os
@@ -7,6 +8,8 @@ from pathlib import Path
 import subprocess
 from urllib.parse import urlsplit
 
+from .adapters import FORMATS
+from .reference import reference_score
 from .data import dataset, digest, fingerprint, video_mme
 from .official import official
 from .report import COSTS, compare, read_results, summarize
@@ -46,7 +49,7 @@ def execute(args, tasks):
         raise ValueError('set absolute evidenweftPath')
     if cfg.get('streamDb') or cfg.get('ic01') is False:
         raise ValueError('requires offline IC-01 config')
-    meta = dict(dataset=fingerprint(tasks), ids=[t['id'] for t in tasks],
+    meta = dict(benchmark=tasks[0]['benchmark'], dataset=fingerprint(tasks), ids=[t['id'] for t in tasks],
                 condition=args.condition, model=args.model, endpoint=args.endpoint,
                 mode=args.mode, timeout=args.timeout, max_calls=args.max_calls,
                 max_tokens=args.max_tokens, config=digest(args.config),
@@ -85,6 +88,9 @@ def execute(args, tasks):
         report.update(assigned=len(tasks), complete=len(rows) == len(tasks))
         if report['complete'] and all(t['mme'] for t in tasks):
             write(path / 'video_mme.json', video_mme(tasks, rows))
+        if report['complete'] and meta['benchmark'] == 'longvideobench':
+            write(path / 'longvideobench.json', {r['id']: r['output'] or '' for r in rows})
+        report['benchmark'] = meta['benchmark']
         write(path / 'summary.json', report)
         print(json.dumps(report, indent=2))
         if not report['complete'] or report['failure_rate'] == 1:
@@ -97,9 +103,11 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument('questions', type=Path)
-    common.add_argument('--media', type=Path, required=True)
+    common.add_argument('--media', type=Path)
+    common.add_argument('--dataset', choices=FORMATS, default='auto')
     common.add_argument('--limit', type=positive)
-    commands.add_parser('check', parents=[common])
+    check = commands.add_parser('check', parents=[common])
+    check.add_argument('--annotations-only', action='store_true')
     run = commands.add_parser('run', parents=[common])
     run.add_argument('--config', required=True, type=Path)
     run.add_argument('--out', required=True, type=Path)
@@ -120,16 +128,27 @@ def main():
     cmp.add_argument('--costs', nargs='+', choices=COSTS, default=['elapsed_s', 'total_tokens'])
     args = parser.parse_args()
     if args.command == 'official':
-        report = official(args.run, args.scorer)
+        meta = json.loads((args.run / 'run.json').read_text())
+        if meta.get('benchmark') in ('mlvu', 'longvideobench'):
+            report = reference_score(args.run, args.scorer, meta)
+        else:
+            report = official(args.run, args.scorer)
         write(args.run / 'official.json', report)
         print(json.dumps(report, indent=2))
         return
     if args.command == 'compare':
         print(json.dumps(compare(args.runs, args.costs, args.official), indent=2))
         return
-    tasks = dataset(args.questions, args.media, args.limit)
+    if args.command == 'check' and args.annotations_only:
+        args.media = None
+    elif not args.media:
+        parser.error('--media is required except for check --annotations-only')
+    tasks = dataset(args.questions, args.media, args.limit, args.dataset)
     if args.command == 'check':
-        print(json.dumps(dict(questions=len(tasks), videos=len({t['sha256'] for t in tasks}),
+        print(json.dumps(dict(benchmark=tasks[0]['benchmark'], questions=len(tasks),
+                              videos=len({t['sha256'] for t in tasks}) if args.media else None,
+                              task_types=Counter(t['task_type'] for t in tasks),
+                              issues={t['id']: t['issues'] for t in tasks if t['issues']},
                               dataset=fingerprint(tasks))))
     else:
         execute(args, tasks)

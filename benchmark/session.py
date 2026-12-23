@@ -166,7 +166,8 @@ def timeout(*_):
 
 
 def run_one(args, task):
-    row = {k: task[k] for k in ('id', 'sha256', 'answer', 'duration', 'domain', 'task_type')}
+    row = {k: task[k] for k in ('id', 'sha256', 'answer', 'duration', 'domain', 'task_type',
+                                 'benchmark', 'labels', 'seconds', 'issues')}
     row.update(first_response_s=None, api_ttft_s=None, prediction=None, output=None, calls=[],
                host_calls=0, tool_errors=0, returned_frames=0, image_inputs=0, failure=None, turns=[])
     start = monotonic()
@@ -174,6 +175,8 @@ def run_one(args, task):
         old = signal.signal(signal.SIGALRM, timeout)
         signal.setitimer(signal.ITIMER_REAL, args.timeout)
         try:
+            if {'missing_gold_option', 'blank_question'} & set(task['issues']):
+                raise Failure('invalid_annotation')
             video = args.media.resolve() / task['video']
             with server(args, video) as rpc:
                 solve(rpc, args, video, task, row, start)

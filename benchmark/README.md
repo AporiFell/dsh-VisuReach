@@ -1,5 +1,7 @@
 # VisuReach 视频选择题实测
 
+[DeepSeek 官方 API 三套评测指南](SUITE_zh.md) · LongVideoBench、Video-MME、MLVU Dev 的目录、批处理和独立计分。
+
 在 Linux 仓库根目录执行 `python -m benchmark`。每次运行固定一个模型、一份题单和一种工具条件。每题启动独立的 MCP stdio 进程，使用新的 VisuReach 缓存。驱动负责绑定视频和登记问题，模型自主选择工具并给出一个选项字母。默认使用 DeepSeek Chat Completions 的流式接口。无需 DSH 账号或第三方模型 SDK。
 
 ## 1. 准备题目

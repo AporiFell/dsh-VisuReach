@@ -6,6 +6,7 @@ from statistics import fmean
 
 from .data import digest
 from .official import SCORER_SHA
+from .reference import LVB_SHA, MLVU_SHA
 
 COSTS = ('elapsed_s', 'first_response_s', 'api_ttft_s', 'tool_calls',
          'observed_frames', 'unique_frames', 'total_tokens', 'cpu_s',
@@ -34,6 +35,9 @@ def summarize(rows):
                 g['correct'] += r['correct']
                 g['accuracy'] = g['correct'] / g['n']
         out[key] = groups
+    out['annotation_issues'] = dict(Counter(i for r in rows for i in r.get('issues', [])))
+    if rows[0].get('benchmark') == 'mlvu':
+        out['strict_macro_accuracy'] = fmean(g['accuracy'] for g in out['task_type'].values())
     return out
 
 
@@ -63,7 +67,8 @@ def compare(paths, costs, official=False):
         score = report['accuracy']
         if official:
             result = json.loads((path / 'official.json').read_text())
-            if (result['scorer'] != SCORER_SHA or result['results'] != digest(path / 'results.jsonl')
+            expected = {'mlvu': MLVU_SHA, 'longvideobench': LVB_SHA}.get(meta.get('benchmark'), SCORER_SHA)
+            if (result['scorer'] != expected or result['results'] != digest(path / 'results.jsonl')
                     or result['questions'] != len(rows)):
                 raise ValueError(f'official results out of date: {name}')
             score = result['official_accuracy']

@@ -10,7 +10,7 @@
 
 视频较长时，模型可以先检索变化集中的时段，再调取所需画面。细节不清或事件持续时间很短时，模型可以缩小时间范围，重新从原视频取帧。回答中的画面、字幕和语音转写各自保留来源，便于判断一条结论依据的是什么。
 
-[批量运行 DeepSeek 视频选择题评测](benchmark/README.md) · 支持 Video-MME、逐题资源记录和 Pareto 比较。
+[批量运行 DeepSeek 视频选择题评测](benchmark/SUITE_zh.md) · 支持 LongVideoBench、Video-MME、MLVU Dev、逐题资源记录和 Pareto 比较。
 
 ## 版本与安装来源
 
